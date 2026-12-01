@@ -69,17 +69,17 @@ function ResetPassword() {
 
   if (!token) {
     return (
-      <main className="reset">
+      <section className="reset">
         <h1>Reset your password</h1>
         <p className="reset-error">{MESSAGES.token_required}</p>
         <p>Request a new link and open the newest email.</p>
-      </main>
+      </section>
     );
   }
 
   if (done) {
     return (
-      <main className="reset">
+      <section className="reset">
         <h1>Password updated</h1>
         {done === 'signed-in' ? (
           <p className="reset-ok">You are signed in on this device.</p>
@@ -89,12 +89,12 @@ function ResetPassword() {
         <a className="reset-link" href="/">
           Continue
         </a>
-      </main>
+      </section>
     );
   }
 
   return (
-    <main className="reset">
+    <section className="reset">
       <h1>Reset your password</h1>
       <form className="reset-form" onSubmit={reset} noValidate>
         <label className="reset-field">
@@ -122,7 +122,7 @@ function ResetPassword() {
           {busy ? 'Saving…' : 'Set new password'}
         </button>
       </form>
-    </main>
+    </section>
   );
 }
 

@@ -7,7 +7,8 @@ Online auction platform: sellers publish lots, buyers place bids, moderators app
 | Part      | Path                                 | Tech                                                                                                                                                                                  |
 | --------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | API       | `apps/api`                           | NestJS 12 on Fastify, Drizzle ORM + PostgreSQL, BullMQ + Redis (queues, cache, throttling), `@nestjs/authentication` (password, magic link, OIDC, MFA, sessions, JWT), `@nestjs/mail` |
-| Web       | `apps/frontend`                      | React 19, Vite 8, TanStack Query, Zod, oxlint; admin panel at `/admin`                                                                                                                |
+| Client    | `apps/client`                        | buyer and seller app (port 5173): catalog, lot page, bidding, sign-in; React 19, Vite 8, TanStack Query, Zod, oxlint                                                                  |
+| Admin     | `apps/admin`                         | moderation and categories (port 5174, `ADMIN_ORIGIN`); same stack, admin role only                                                                                                    |
 | Contracts | `packages/shared` (`@app/contracts`) | Zod schemas, enums (`LOT_STATUS`, `ROLE`), DTO types shared by API and web                                                                                                            |
 | Infra     | `docker-compose.yml`                 | Postgres, Redis, Mailpit                                                                                                                                                              |
 
@@ -17,6 +18,8 @@ Online auction platform: sellers publish lots, buyers place bids, moderators app
 pnpm install
 pnpm db:up                  # postgres + redis + mailpit
 pnpm build:shared           # always before API/web typecheck
+pnpm dev:client             # http://localhost:5173
+pnpm dev:admin              # http://localhost:5174
 pnpm typecheck
 pnpm lint
 pnpm test                   # jest (api)

@@ -5,6 +5,9 @@ import {
   signInResponseSchema,
   type PublicUser,
 } from '@app/contracts';
+import { useQueryClient } from '@tanstack/react-query';
+import { keys } from './queries';
+import { navigate } from './router';
 import './SignIn.css';
 
 const API_URL = 'http://localhost:3000';
@@ -31,6 +34,7 @@ function SignIn() {
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [user, setUser] = useState<PublicUser | null>(null);
+  const queryClient = useQueryClient();
 
   async function signIn(event: FormEvent) {
     event.preventDefault();
@@ -65,8 +69,11 @@ function SignIn() {
       const me = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
       if (!me.ok) throw await failure(me);
 
-      setUser(publicUserSchema.parse(await me.json()));
+      const signedIn = publicUserSchema.parse(await me.json());
+      queryClient.setQueryData(keys.me, signedIn);
+      setUser(signedIn);
       setPassword('');
+      navigate('/');
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
     } finally {
@@ -82,6 +89,7 @@ function SignIn() {
         credentials: 'include',
       });
       setUser(null);
+      queryClient.setQueryData(keys.me, null);
       setNotice(null);
     } finally {
       setBusy(false);
@@ -90,7 +98,7 @@ function SignIn() {
 
   if (user) {
     return (
-      <main className="auth">
+      <section className="auth">
         <h1>Signed in</h1>
         <p>
           <code>{user.email}</code> as <code>{user.username}</code>
@@ -99,12 +107,12 @@ function SignIn() {
         <button className="auth-button" onClick={signOut} disabled={busy}>
           Sign out
         </button>
-      </main>
+      </section>
     );
   }
 
   return (
-    <main className="auth">
+    <section className="auth">
       <h1>Sign in</h1>
       <form className="auth-form" onSubmit={signIn} noValidate>
         <label className="auth-field">
@@ -133,7 +141,7 @@ function SignIn() {
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
-    </main>
+    </section>
   );
 }
 

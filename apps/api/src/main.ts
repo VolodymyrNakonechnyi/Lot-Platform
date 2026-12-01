@@ -45,11 +45,12 @@ async function bootstrap() {
 
   const config = app.get<ConfigService<AppConfig, true>>(ConfigService);
   const webOrigin = config.get('webOrigin', { infer: true });
+  const adminOrigin = config.get('adminOrigin', { infer: true });
   const port = config.get('port', { infer: true });
 
   app.enableShutdownHooks();
-  app.enableCors({ origin: webOrigin, credentials: true });
-  app.enableCsrfProtection({ trustedOrigins: [webOrigin] });
+  app.enableCors({ origin: [webOrigin, adminOrigin], credentials: true });
+  app.enableCsrfProtection({ trustedOrigins: [webOrigin, adminOrigin] });
   await app.listen(port, '0.0.0.0');
 
   console.log(`API:     http://localhost:${port}`);

@@ -14,12 +14,14 @@ import {
 import {
   createLotSchema,
   lotIdParamSchema,
+  lotCatalogQuerySchema,
   lotListQuerySchema,
   placeBidSchema,
   updateLotSchema,
   type CreateLotDto,
   type LotDetailsRow,
   type LotIdParamDto,
+  type LotCatalogQueryDto,
   type LotListQueryDto,
   type LotSummaryRow,
   type PlaceBidDto,
@@ -39,6 +41,15 @@ export class LotsController {
   constructor(private readonly lotsService: LotsService) {}
 
   @Get()
+  @Public()
+  @ZodSerializerDto(LotSummariesDto)
+  async listPublishedLots(
+    @Query({ schema: lotCatalogQuerySchema }) query: LotCatalogQueryDto,
+  ): Promise<LotSummaryRow[]> {
+    return await this.lotsService.listPublishedLots(query);
+  }
+
+  @Get('moderation')
   @Authenticate()
   @UseGuards(AdminGuard)
   @ZodSerializerDto(LotSummariesDto)

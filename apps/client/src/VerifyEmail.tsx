@@ -54,7 +54,7 @@ function VerifyEmail() {
   }, []);
 
   return (
-    <main className="verify">
+    <section className="verify">
       <h1>Email verification</h1>
       {state.status === 'pending' && <p>Checking your link…</p>}
       {state.status === 'done' && (
@@ -73,7 +73,7 @@ function VerifyEmail() {
           <p>Request a new link and open the newest email.</p>
         </>
       )}
-    </main>
+    </section>
   );
 }
 

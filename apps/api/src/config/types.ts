@@ -48,6 +48,7 @@ export interface AppConfig {
   port: number;
   appUrl: string;
   webOrigin: string;
+  adminOrigin: string;
   database: DatabaseConfig;
   redis: RedisConfig;
   mail: MailConfig;

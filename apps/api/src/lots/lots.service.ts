@@ -17,6 +17,7 @@ import {
   type LotInputDto,
   type LotDetailsRow,
   type LotId,
+  type LotCatalogQueryDto,
   type LotListQueryDto,
   type LotSummaryRow,
   type LotStatus,
@@ -67,6 +68,13 @@ export class LotsService implements LotStatusStore {
 
   async listLots(query: LotListQueryDto): Promise<LotSummaryRow[]> {
     return await listLotSummaries(this.db, query);
+  }
+
+  async listPublishedLots(query: LotCatalogQueryDto): Promise<LotSummaryRow[]> {
+    return await listLotSummaries(this.db, {
+      ...query,
+      status: LOT_STATUS.PUBLISHED,
+    });
   }
 
   async getLotById(id: string): Promise<LotDetailsRow> {

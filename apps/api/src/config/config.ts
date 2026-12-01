@@ -22,6 +22,7 @@ function build(): AppConfig {
     port: env.PORT,
     appUrl: env.APP_URL,
     webOrigin: env.WEB_ORIGIN,
+    adminOrigin: env.ADMIN_ORIGIN,
 
     database: {
       url: databaseUrl(env),

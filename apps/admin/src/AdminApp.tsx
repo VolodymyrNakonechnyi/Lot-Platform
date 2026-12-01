@@ -3,7 +3,8 @@ import { ROLE } from '@app/contracts';
 import { ApiError } from './api';
 import { CategoriesPage } from './CategoriesPage';
 import { LotsPage } from './LotsPage';
-import { useMe } from './queries';
+import { useMe, useSignOut } from './queries';
+import { SignIn } from './SignIn';
 import './Admin.css';
 
 type Section = 'lots' | 'categories';
@@ -14,13 +15,18 @@ const SECTIONS: { id: Section; label: string }[] = [
 ];
 
 function Gate({ title, children }: { title: string; children: string }) {
+  const signOut = useSignOut();
   return (
     <div className="admin-gate">
       <h1>{title}</h1>
       <p>{children}</p>
-      <a className="admin-button admin-button--approve" href="/sign-in">
-        Sign in
-      </a>
+      <button
+        type="button"
+        className="admin-button"
+        onClick={() => signOut.mutate()}
+      >
+        Use another account
+      </button>
     </div>
   );
 }
@@ -28,15 +34,17 @@ function Gate({ title, children }: { title: string; children: string }) {
 export default function AdminApp() {
   const me = useMe();
   const [section, setSection] = useState<Section>('lots');
+  const signOut = useSignOut();
 
   if (me.isPending) return <p className="admin-muted">Loading…</p>;
   if (me.error) {
     return me.error instanceof ApiError && me.error.status === 401 ? (
-      <Gate title="Sign in required">
-        The admin panel needs an authenticated session.
-      </Gate>
+      <SignIn />
     ) : (
-      <Gate title="API unavailable">{me.error.message}</Gate>
+      <div className="admin-gate">
+        <h1>API unavailable</h1>
+        <p className="admin-error">{me.error.message}</p>
+      </div>
     );
   }
   if (me.data.role !== ROLE.ADMIN) {
@@ -63,6 +71,13 @@ export default function AdminApp() {
         <div className="admin-user">
           {me.data.name ?? me.data.email}
           <span>{me.data.role}</span>
+          <button
+            type="button"
+            className="admin-nav"
+            onClick={() => signOut.mutate()}
+          >
+            Sign out
+          </button>
         </div>
       </aside>
       <main className="admin-main">

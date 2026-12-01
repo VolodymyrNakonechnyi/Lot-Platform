@@ -116,12 +116,13 @@ import { KeyvCacheableMemory } from 'cacheable';
       useFactory: (config: ConfigService<AppConfig, true>) => {
         const appUrl = config.get('appUrl', { infer: true });
         const webOrigin = config.get('webOrigin', { infer: true });
+        const adminOrigin = config.get('adminOrigin', { infer: true });
         const jwt = config.get('jwt', { infer: true });
         const oauth = config.get('google', { infer: true });
 
         return {
           session: {
-            trustedOrigins: [webOrigin],
+            trustedOrigins: [webOrigin, adminOrigin],
             metadata: (request) => ({
               ip: request.ip,
               userAgent: request.headers['user-agent'],

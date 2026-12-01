@@ -1,4 +1,4 @@
-import { eq, sql } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import type {
   LotDetailsRow,
   LotListQueryDto,
@@ -81,10 +81,13 @@ export function prepareLotById(db: Database): PreparedLotQuery {
 
 export async function listLotSummaries(
   db: Database,
-  { status, limit }: LotListQueryDto,
+  { status, categoryId, limit }: LotListQueryDto,
 ): Promise<LotSummaryRow[]> {
   return await db.query.lots.findMany({
-    where: status ? eq(lots.status, status) : undefined,
+    where: and(
+      status ? eq(lots.status, status) : undefined,
+      categoryId ? eq(lots.categoryId, categoryId) : undefined,
+    ),
     orderBy: (lot, { desc }) => [desc(lot.createdAt)],
     limit,
     extras: (lot, { sql }) => ({
@@ -112,6 +115,11 @@ export async function listLotSummaries(
       },
       seller: {
         columns: { id: true, username: true, name: true, avatarUrl: true },
+      },
+      images: {
+        columns: { url: true, sortOrder: true },
+        orderBy: (img, { asc }) => [asc(img.sortOrder)],
+        limit: 1,
       },
     },
   });

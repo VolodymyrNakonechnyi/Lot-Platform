@@ -6,6 +6,8 @@ import {
   lotDetailsSchema,
   lotSummariesSchema,
   publicUserSchema,
+  signInResponseSchema,
+  type LoginDto,
   type CreateCategoryDto,
   type LotStatus,
 } from '@app/contracts';
@@ -31,7 +33,34 @@ export function useLots(status?: LotStatus) {
   if (status) search.set('status', status);
   return useQuery({
     queryKey: adminKeys.lots(status),
-    queryFn: () => request(`/lots?${search}`, lotSummariesSchema),
+    queryFn: () => request(`/lots/moderation?${search}`, lotSummariesSchema),
+  });
+}
+
+export function useSignIn() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (credentials: LoginDto) =>
+      request('/auth/sign-in', signInResponseSchema, {
+        method: 'POST',
+        body: JSON.stringify(credentials),
+      }),
+    onSuccess: ({ mfaRequired }) => {
+      if (!mfaRequired)
+        void client.invalidateQueries({ queryKey: adminKeys.me });
+    },
+  });
+}
+
+export function useSignOut() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      request('/auth/sign-out', z.unknown(), { method: 'POST' }),
+    onSettled: () => {
+      client.removeQueries({ queryKey: ['admin'] });
+      void client.invalidateQueries({ queryKey: adminKeys.me });
+    },
   });
 }
 

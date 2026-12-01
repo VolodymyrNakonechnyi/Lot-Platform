@@ -281,3 +281,22 @@
     padding: 16px;
   }
 }
+
+.admin-signin {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 320px;
+  max-width: 100%;
+  text-align: left;
+}
+
+.admin-gate h1 {
+  font-size: 28px;
+  letter-spacing: -0.4px;
+  margin: 0 0 8px;
+}
+
+.admin-user .admin-nav {
+  padding: 8px 0 0;
+}

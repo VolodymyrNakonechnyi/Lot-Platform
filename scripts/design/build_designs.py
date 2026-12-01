@@ -192,8 +192,8 @@ def module_of(path: str) -> str:
         return f"api/{parts[3]}"
     if parts[:2] == ["apps", "api"]:
         return "api/core"
-    if parts[:2] == ["apps", "frontend"]:
-        return "frontend"
+    if parts[:2] in (["apps", "client"], ["apps", "admin"]):
+        return parts[1]
     if parts[:2] == ["packages", "shared"]:
         return "shared"
     return parts[0]
