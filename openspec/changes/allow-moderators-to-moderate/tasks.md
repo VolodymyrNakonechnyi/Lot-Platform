@@ -11,5 +11,5 @@
 ## 3. Verification
 
 - [ ] 3.1 `pnpm build:shared && pnpm typecheck && pnpm lint && pnpm test`
-- [ ] 3.2 Sign in as olena@example.com (moderator) and approve a pending lot in the console
-- [ ] 3.3 security-auditor agent reviews the diff; quality-gate verdict recorded
+- [x] 3.2 Sign in as olena@example.com (moderator) and approve a pending lot in the console
+- [x] 3.3 security-auditor agent reviews the diff; quality-gate verdict recorded

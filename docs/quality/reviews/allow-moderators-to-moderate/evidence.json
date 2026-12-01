@@ -1,0 +1,564 @@
+{
+  "change": "allow-moderators-to-moderate",
+  "branch": "feat/allow-moderators",
+  "head": "8f7012f",
+  "base": {
+    "ref": "agents",
+    "sha": "d0ecd235fd85996790b5d8ce6069961a7a3589ac"
+  },
+  "generatedAt": "2026-12-01T22:23:19.847Z",
+  "verdict": "pass-with-actions",
+  "blockers": [],
+  "actions": [
+    {
+      "owner": "test-engineer",
+      "what": "fix pre-existing failing suite apps/api/src/lots/lots.controller.spec.ts",
+      "evidence": "fails on the base commit too – not a regression of this change"
+    },
+    {
+      "owner": "test-engineer",
+      "what": "cover scenario \"Approve a pending lot\" (lot-moderation)",
+      "evidence": "no test name quotes the scenario"
+    },
+    {
+      "owner": "test-engineer",
+      "what": "cover scenario \"Moderator approves a pending lot\" (lot-moderation)",
+      "evidence": "no test name quotes the scenario"
+    },
+    {
+      "owner": "human",
+      "what": "open task: 3.1 `pnpm build:shared && pnpm typecheck && pnpm lint && pnpm test`",
+      "evidence": "tasks.md"
+    },
+    {
+      "owner": "test-engineer",
+      "what": "add tests for packages/shared/src/enums.ts",
+      "evidence": "risk 0.63 (high), no test references it"
+    },
+    {
+      "owner": "test-engineer",
+      "what": "add tests for apps/admin/src/AdminApp.tsx",
+      "evidence": "risk 0.627 (high), no test references it"
+    },
+    {
+      "owner": "code-reviewer",
+      "what": "apps/admin/src/AdminApp.tsx: long-function – AdminApp: 65 рядків",
+      "evidence": "new codeqa finding against the base"
+    },
+    {
+      "owner": "code-reviewer",
+      "what": "apps/api/src/lots/lots.controller.ts: stream rule no-skip-throttle",
+      "evidence": "omp ttsr scan"
+    }
+  ],
+  "commits": [
+    "8f7012f feat(admin): let moderators moderate lots",
+    "d6313b7 feat(auth): add moderator guard for lot moderation"
+  ],
+  "changed": [
+    ".claude/agents/quality-lead.md",
+    ".gitignore",
+    ".omp/agents/quality-lead.md",
+    ".omp/commands/quality-change.md",
+    ".omp/skills/ai-toolchain/SKILL.md",
+    ".omp/skills/quality-gate/SKILL.md",
+    ".omp/skills/spec-driven-flow/SKILL.md",
+    ".omp/tools/quality-review/index.ts",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "apps/admin/src/AdminApp.tsx",
+    "apps/api/src/common/guards/moderator.guard.spec.ts",
+    "apps/api/src/common/guards/moderator.guard.ts",
+    "apps/api/src/lots/lots.controller.guards.spec.ts",
+    "apps/api/src/lots/lots.controller.ts",
+    "codeqa.yaml",
+    "docs/ai/CATALOG.md",
+    "docs/quality/reviews/allow-moderators-to-moderate/REVIEW.md",
+    "docs/quality/reviews/allow-moderators-to-moderate/codeqa/compare.json",
+    "docs/quality/reviews/allow-moderators-to-moderate/codeqa/compare.md",
+    "docs/quality/reviews/allow-moderators-to-moderate/evidence.json",
+    "docs/quality/reviews/allow-moderators-to-moderate/moderator-approved.png",
+    "openspec/changes/allow-moderators-to-moderate/tasks.md",
+    "package.json",
+    "packages/shared/src/enums.ts",
+    "scripts/ai/claude.mjs",
+    "scripts/quality/compare.sh",
+    "scripts/review/review.mjs"
+  ],
+  "openspec": {
+    "valid": true,
+    "tasks": [
+      {
+        "done": true,
+        "text": "1.1 Export `ROLES_THAT_MODERATE` from `@app/contracts`"
+      },
+      {
+        "done": true,
+        "text": "1.2 Add `ModeratorGuard` with unit tests (`feat(auth): add moderator guard`)"
+      },
+      {
+        "done": true,
+        "text": "1.3 Use it on the moderation queue and the four moderation actions"
+      },
+      {
+        "done": true,
+        "text": "2.1 Admit moderators; hide Categories for non-admins (`feat(admin): let moderators moderate lots`)"
+      },
+      {
+        "done": false,
+        "text": "3.1 `pnpm build:shared && pnpm typecheck && pnpm lint && pnpm test`"
+      },
+      {
+        "done": true,
+        "text": "3.2 Sign in as olena@example.com (moderator) and approve a pending lot in the console"
+      },
+      {
+        "done": true,
+        "text": "3.3 security-auditor agent reviews the diff; quality-gate verdict recorded"
+      }
+    ],
+    "scenarios": [
+      {
+        "capability": "lot-moderation",
+        "requirement": "Moderation queue",
+        "title": "Moderator requests the queue",
+        "tests": [
+          {
+            "name": "ModeratorGuard Moderator requests the queue: a moderator passes",
+            "suite": "apps/api/src/common/guards/moderator.guard.spec.ts",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "capability": "lot-moderation",
+        "requirement": "Moderation queue",
+        "title": "Non-admin requests the queue",
+        "tests": [
+          {
+            "name": "ModeratorGuard Non-admin requests the queue: a regular user gets 403",
+            "suite": "apps/api/src/common/guards/moderator.guard.spec.ts",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "capability": "lot-moderation",
+        "requirement": "Moderation queue",
+        "title": "Anonymous request",
+        "tests": [
+          {
+            "name": "ModeratorGuard Anonymous request: no session gets 401",
+            "suite": "apps/api/src/common/guards/moderator.guard.spec.ts",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "capability": "lot-moderation",
+        "requirement": "Moderation actions",
+        "title": "Approve a pending lot",
+        "tests": []
+      },
+      {
+        "capability": "lot-moderation",
+        "requirement": "Moderation actions",
+        "title": "Moderator approves a pending lot",
+        "tests": []
+      }
+    ]
+  },
+  "checks": {
+    "typecheck": true,
+    "lint": true
+  },
+  "tests": {
+    "ran": true,
+    "total": 73,
+    "passed": 64,
+    "failed": 9,
+    "suites": [
+      {
+        "suite": "apps/api/src/common/guards/moderator.guard.spec.ts",
+        "status": "passed",
+        "touched": true,
+        "message": ""
+      },
+      {
+        "suite": "apps/api/src/storage/storage.service.spec.ts",
+        "status": "passed",
+        "touched": false,
+        "message": ""
+      },
+      {
+        "suite": "apps/api/src/lots/lots.service.spec.ts",
+        "status": "failed",
+        "touched": false,
+        "message": "      at TestingInstanceLoader.createInstancesOfDependencies (../../../node_modules/.pnpm/@nestjs+testing@12.1.3_@nestjs+common@12.1.3_class-transformer@0.5.1_class-validator@0._5155871d5c18c74679ae6c85790f6be0/node_modules/@nestjs/testing/testing-instance-loader.js:6:9)\n      at TestingModuleBuilder.createInstancesOfDependencies (../../../node_modules/.pnpm/@nestjs+testing@12.1.3_@nestjs+common@12.1.3_class-transformer@0.5.1_class-validator@0._5155871d5c18c74679ae6c85790f6be0/node_modules/@nestjs/testing/testing-module.builder.js:119:9)\n      at TestingModuleBuilder.compile (../../../node_modules/.pnpm/@nestjs+testing@12.1.3_@nestjs+common@12.1.3_class-transformer@0.5.1_class-validator@0._5155871d5c18c74679ae6c85790f6be0/node_modules/@nestjs/testing/testing-module.builder.js:72:9)\n      at Object.<anonymous> (lots/lots.service.spec.ts:8:35)"
+      },
+      {
+        "suite": "apps/api/src/lots/lots.controller.spec.ts",
+        "status": "failed",
+        "touched": true,
+        "message": "      at TestingInstanceLoader.createInstancesOfDependencies (../../../node_modules/.pnpm/@nestjs+testing@12.1.3_@nestjs+common@12.1.3_class-transformer@0.5.1_class-validator@0._5155871d5c18c74679ae6c85790f6be0/node_modules/@nestjs/testing/testing-instance-loader.js:6:9)\n      at TestingModuleBuilder.createInstancesOfDependencies (../../../node_modules/.pnpm/@nestjs+testing@12.1.3_@nestjs+common@12.1.3_class-transformer@0.5.1_class-validator@0._5155871d5c18c74679ae6c85790f6be0/node_modules/@nestjs/testing/testing-module.builder.js:119:9)\n      at TestingModuleBuilder.compile (../../../node_modules/.pnpm/@nestjs+testing@12.1.3_@nestjs+common@12.1.3_class-transformer@0.5.1_class-validator@0._5155871d5c18c74679ae6c85790f6be0/node_modules/@nestjs/testing/testing-module.builder.js:72:9)\n      at Object.<anonymous> (lots/lots.controller.spec.ts:8:35)",
+        "onBase": "failed"
+      },
+      {
+        "suite": "apps/api/src/lots/lots.controller.guards.spec.ts",
+        "status": "passed",
+        "touched": true,
+        "message": ""
+      },
+      {
+        "suite": "apps/api/src/categories/categories.service.spec.ts",
+        "status": "failed",
+        "touched": false,
+        "message": "      495 |     });\n\n      at Object.toBeInstanceOf (../../../node_modules/.pnpm/expect@30.5.1/node_modules/expect/build/index.js:2155:20)\n      at Object.<anonymous> (categories/categories.service.spec.ts:492:64)"
+      },
+      {
+        "suite": "apps/api/src/auth/stores/drizzle-authentication.store.spec.ts",
+        "status": "passed",
+        "touched": false,
+        "message": ""
+      }
+    ],
+    "failures": [
+      {
+        "suite": "apps/api/src/lots/lots.service.spec.ts",
+        "title": "should be defined",
+        "fullName": "LotsService should be defined",
+        "status": "failed"
+      },
+      {
+        "suite": "apps/api/src/lots/lots.controller.spec.ts",
+        "title": "should be defined",
+        "fullName": "LotsController should be defined",
+        "status": "failed"
+      },
+      {
+        "suite": "apps/api/src/categories/categories.service.spec.ts",
+        "title": "returns the category it created with its attributes",
+        "fullName": "CategoriesService createCategory returns the category it created with its attributes",
+        "status": "failed"
+      },
+      {
+        "suite": "apps/api/src/categories/categories.service.spec.ts",
+        "title": "answers a conflict when the slug is taken",
+        "fullName": "CategoriesService createCategory answers a conflict when the slug is taken",
+        "status": "failed"
+      },
+      {
+        "suite": "apps/api/src/categories/categories.service.spec.ts",
+        "title": "answers a conflict when two attributes share a key",
+        "fullName": "CategoriesService createCategory answers a conflict when two attributes share a key",
+        "status": "failed"
+      },
+      {
+        "suite": "apps/api/src/categories/categories.service.spec.ts",
+        "title": "accepts options without multiple, which is a plain select",
+        "fullName": "CategoriesService createCategory accepts options without multiple, which is a plain select",
+        "status": "failed"
+      },
+      {
+        "suite": "apps/api/src/categories/categories.service.spec.ts",
+        "title": "keeps the id of an attribute that stays under the same key",
+        "fullName": "CategoriesService updateCategory keeps the id of an attribute that stays under the same key",
+        "status": "failed"
+      },
+      {
+        "suite": "apps/api/src/categories/categories.service.spec.ts",
+        "title": "answers a conflict when the new slug belongs to another category",
+        "fullName": "CategoriesService updateCategory answers a conflict when the new slug belongs to another category",
+        "status": "failed"
+      },
+      {
+        "suite": "apps/api/src/categories/categories.service.spec.ts",
+        "title": "answers not found for an id that does not exist",
+        "fullName": "CategoriesService updateCategory answers not found for an id that does not exist",
+        "status": "failed"
+      }
+    ]
+  },
+  "codeqa": {
+    "source": "/home/adminv/Desktop/5-й курс ЛНУ/Diploma/projects/Lot-Platform",
+    "base": {
+      "ref": "agents",
+      "sha": "d0ecd235fd85996790b5d8ce6069961a7a3589ac",
+      "grade": "C",
+      "quality_index": 63.265242037744315
+    },
+    "head": {
+      "sha": "8f7012fc874c504d65a355a2722ac55e4a960359",
+      "working_tree": true,
+      "grade": "C",
+      "quality_index": 63.42534749655909
+    },
+    "quality_delta": 0.16,
+    "grade_change": false,
+    "parts": {
+      "q_maintainability": {
+        "before": 0.27624699824965715,
+        "after": 0.27675864253227067
+      },
+      "q_simplicity": {
+        "before": 0.9674267100977199,
+        "after": 0.9675850891410048
+      },
+      "q_tests": {
+        "before": 0.18238957739074563,
+        "after": 0.18914643835254752
+      },
+      "q_style": {
+        "before": 1,
+        "after": 1
+      },
+      "q_security": {
+        "before": 0.9971280873061459,
+        "after": 0.9971436732362182
+      },
+      "q_duplication": {
+        "before": 0.8405820022141388,
+        "after": 0.8414595784837999
+      }
+    },
+    "repo_metrics": {
+      "source_files": {
+        "before": 118,
+        "after": 119
+      },
+      "sloc": {
+        "before": 6964,
+        "after": 7002
+      },
+      "test_files": {
+        "before": 9,
+        "after": 11
+      },
+      "modules_with_tests": {
+        "before": 0.16101694915254236,
+        "after": 0.16806722689075632
+      },
+      "security_issues": {
+        "before": 1,
+        "after": 1
+      },
+      "style_violations": {
+        "before": 0,
+        "after": 0
+      },
+      "dup_ratio": {
+        "before": 0.03985449944646528,
+        "after": 0.03963510537905002
+      }
+    },
+    "changed": {
+      "total": 28,
+      "analysed": 4,
+      "not_analysed": [
+        ".claude/agents/quality-lead.md",
+        ".gitignore",
+        ".omp/agents/quality-lead.md",
+        ".omp/commands/quality-change.md",
+        ".omp/skills/ai-toolchain/SKILL.md",
+        ".omp/skills/quality-gate/SKILL.md",
+        ".omp/skills/spec-driven-flow/SKILL.md",
+        ".omp/tools/quality-review/index.ts",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "apps/api/src/common/guards/moderator.guard.spec.ts",
+        "apps/api/src/lots/lots.controller.guards.spec.ts",
+        "codeqa.yaml",
+        "docs/ai/CATALOG.md",
+        "docs/quality/reviews/allow-moderators-to-moderate/REVIEW.md",
+        "docs/quality/reviews/allow-moderators-to-moderate/codeqa/compare.json",
+        "docs/quality/reviews/allow-moderators-to-moderate/codeqa/compare.md",
+        "docs/quality/reviews/allow-moderators-to-moderate/evidence.json",
+        "docs/quality/reviews/allow-moderators-to-moderate/moderator-approved.png",
+        "openspec/changes/allow-moderators-to-moderate/tasks.md",
+        "package.json",
+        "scripts/ai/claude.mjs",
+        "scripts/quality/compare.sh",
+        "scripts/review/review.mjs"
+      ]
+    },
+    "files": [
+      {
+        "path": "apps/api/src/lots/lots.controller.ts",
+        "status": "M",
+        "before": {
+          "risk": 0.629,
+          "risk_level": "high",
+          "actions": [],
+          "metrics": {
+            "sloc": 167,
+            "cc_max": 1,
+            "mi": 23.09911831773444,
+            "style_density": 0,
+            "security_score": 0,
+            "dup_ratio": 0.0457516339869281,
+            "has_test": 1,
+            "commits": 9
+          }
+        },
+        "after": {
+          "risk": 0.63,
+          "risk_level": "high",
+          "actions": ["review"],
+          "metrics": {
+            "sloc": 167,
+            "cc_max": 1,
+            "mi": 23.09911831773444,
+            "style_density": 0,
+            "security_score": 0,
+            "dup_ratio": 0.0457516339869281,
+            "has_test": 1,
+            "commits": 10
+          }
+        },
+        "new_findings": [],
+        "fixed_findings": [],
+        "risk_delta": 0.001,
+        "level_change": 0
+      },
+      {
+        "path": "packages/shared/src/enums.ts",
+        "status": "M",
+        "before": {
+          "risk": 0.558,
+          "risk_level": "medium",
+          "actions": [],
+          "metrics": {
+            "sloc": 85,
+            "cc_max": 0,
+            "mi": 33.43081908169935,
+            "style_density": 0,
+            "security_score": 0,
+            "dup_ratio": 0,
+            "has_test": 0,
+            "commits": 3
+          }
+        },
+        "after": {
+          "risk": 0.63,
+          "risk_level": "high",
+          "actions": ["tests"],
+          "metrics": {
+            "sloc": 92,
+            "cc_max": 2,
+            "mi": 32.03891398144243,
+            "style_density": 0,
+            "security_score": 0,
+            "dup_ratio": 0,
+            "has_test": 0,
+            "commits": 4
+          }
+        },
+        "new_findings": [
+          {
+            "agent": "testing",
+            "rule": "no-tests",
+            "severity": "low",
+            "message": "модуль не згадується в жодному тесті",
+            "count": 1
+          }
+        ],
+        "fixed_findings": [],
+        "risk_delta": 0.072,
+        "level_change": 1
+      },
+      {
+        "path": "apps/admin/src/AdminApp.tsx",
+        "status": "M",
+        "before": {
+          "risk": 0.551,
+          "risk_level": "medium",
+          "actions": [],
+          "metrics": {
+            "sloc": 62,
+            "cc_max": 8,
+            "mi": 33.96999799488681,
+            "style_density": 0,
+            "security_score": 0,
+            "dup_ratio": 0,
+            "has_test": 0,
+            "commits": 1
+          }
+        },
+        "after": {
+          "risk": 0.627,
+          "risk_level": "high",
+          "actions": ["tests"],
+          "metrics": {
+            "sloc": 70,
+            "cc_max": 9,
+            "mi": 32.085096236616806,
+            "style_density": 0,
+            "security_score": 0,
+            "dup_ratio": 0,
+            "has_test": 0,
+            "commits": 2
+          }
+        },
+        "new_findings": [
+          {
+            "agent": "complexity",
+            "rule": "long-function",
+            "severity": "low",
+            "message": "AdminApp: 65 рядків",
+            "count": 1
+          }
+        ],
+        "fixed_findings": [],
+        "risk_delta": 0.076,
+        "level_change": 1
+      },
+      {
+        "path": "apps/api/src/common/guards/moderator.guard.ts",
+        "status": "A",
+        "before": null,
+        "after": {
+          "risk": 0.434,
+          "risk_level": "low",
+          "actions": [],
+          "metrics": {
+            "sloc": 23,
+            "cc_max": 3,
+            "mi": 50.53106933940093,
+            "style_density": 0,
+            "security_score": 0,
+            "dup_ratio": 0,
+            "has_test": 1,
+            "commits": 1
+          }
+        },
+        "new_findings": [],
+        "fixed_findings": []
+      }
+    ],
+    "summary": {
+      "riskier": 2,
+      "safer": 0,
+      "new_high_or_critical": [
+        "packages/shared/src/enums.ts",
+        "apps/admin/src/AdminApp.tsx"
+      ],
+      "new_findings": 2,
+      "fixed_findings": 0,
+      "new_security": [],
+      "new_security_high": [],
+      "changed_without_tests": [
+        "packages/shared/src/enums.ts",
+        "apps/admin/src/AdminApp.tsx"
+      ]
+    }
+  },
+  "rules": {
+    "ran": true,
+    "hits": [
+      {
+        "file": "apps/api/src/lots/lots.controller.ts",
+        "rule": "no-skip-throttle"
+      }
+    ]
+  }
+}
