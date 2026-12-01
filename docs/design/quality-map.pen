@@ -1,0 +1,1085 @@
+{
+  "version": "2.11",
+  "children": [
+    {
+      "type": "frame",
+      "id": "5165dd",
+      "x": 0,
+      "y": 0,
+      "name": "Quality risk board",
+      "clip": true,
+      "width": 1600,
+      "height": 950,
+      "fill": "#FFFFFF",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "aa6fdf",
+          "x": 60,
+          "y": 40,
+          "fill": "#1B1F24",
+          "content": "Карта ризиків якості · оцінка C · індекс 64.5/100",
+          "fontFamily": "Inter",
+          "fontSize": 30,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "9ec1b4",
+          "x": 60,
+          "y": 84,
+          "fill": "#57606A",
+          "content": "codeqa, знімок df4b2e5ff7 · файлів 98 · SLOC 5644 · модулів з тестами 18% · дублювання 2.8%",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "438c92",
+          "x": 60,
+          "y": 124,
+          "fill": "#B3261E",
+          "width": 22,
+          "height": 22,
+          "cornerRadius": 4
+        },
+        {
+          "type": "text",
+          "id": "43f424",
+          "x": 90,
+          "y": 124,
+          "fill": "#1B1F24",
+          "content": "critical",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "d7f28c",
+          "x": 230,
+          "y": 124,
+          "fill": "#E8710A",
+          "width": 22,
+          "height": 22,
+          "cornerRadius": 4
+        },
+        {
+          "type": "text",
+          "id": "59d63b",
+          "x": 260,
+          "y": 124,
+          "fill": "#1B1F24",
+          "content": "high",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "b63f7c",
+          "x": 400,
+          "y": 124,
+          "fill": "#C9A400",
+          "width": 22,
+          "height": 22,
+          "cornerRadius": 4
+        },
+        {
+          "type": "text",
+          "id": "016ad2",
+          "x": 430,
+          "y": 124,
+          "fill": "#1B1F24",
+          "content": "medium",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "e8326a",
+          "x": 570,
+          "y": 124,
+          "fill": "#2E7D32",
+          "width": 22,
+          "height": 22,
+          "cornerRadius": 4
+        },
+        {
+          "type": "text",
+          "id": "edcc95",
+          "x": 600,
+          "y": 124,
+          "fill": "#1B1F24",
+          "content": "low",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "e24870",
+          "x": 60,
+          "y": 180,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#E8710A"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "64fc14",
+          "x": 60,
+          "y": 180,
+          "fill": "#E8710A",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "da219c",
+          "x": 78,
+          "y": 204,
+          "fill": "#1B1F24",
+          "content": "api/categories",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "75c2d7",
+          "x": 78,
+          "y": 238,
+          "fill": "#57606A",
+          "content": "3 файлів · 566 SLOC · max V(G) 7",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "1b41f2",
+          "x": 78,
+          "y": 264,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: categories.service.ts (0.78)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "6218d0",
+          "x": 78,
+          "y": 290,
+          "fill": "#57606A",
+          "content": "дії: немає",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "51fa17",
+          "x": 78,
+          "y": 316,
+          "fill": "#57606A",
+          "content": "з тестами: 2/3 · комітів за рік: 10",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "64effc",
+          "x": 435,
+          "y": 180,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#E8710A"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "1a7a9a",
+          "x": 435,
+          "y": 180,
+          "fill": "#E8710A",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "0ef47a",
+          "x": 453,
+          "y": 204,
+          "fill": "#1B1F24",
+          "content": "api/core",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "f20d68",
+          "x": 453,
+          "y": 238,
+          "fill": "#57606A",
+          "content": "6 файлів · 309 SLOC · max V(G) 2",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "5716a2",
+          "x": 453,
+          "y": 264,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: app.module.ts (0.77)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "299efe",
+          "x": 453,
+          "y": 290,
+          "fill": "#E8710A",
+          "content": "дії: рецензування, додати тести",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "2f73bf",
+          "x": 453,
+          "y": 316,
+          "fill": "#57606A",
+          "content": "з тестами: 1/6 · комітів за рік: 47",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "fef5ef",
+          "x": 810,
+          "y": 180,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#E8710A"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "31de9f",
+          "x": 810,
+          "y": 180,
+          "fill": "#E8710A",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "1b76f1",
+          "x": 828,
+          "y": 204,
+          "fill": "#1B1F24",
+          "content": "api/db",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "4721c2",
+          "x": 828,
+          "y": 238,
+          "fill": "#57606A",
+          "content": "6 файлів · 886 SLOC · max V(G) 13",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "989bae",
+          "x": 828,
+          "y": 264,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: schema.ts (0.75)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "3c4206",
+          "x": 828,
+          "y": 290,
+          "fill": "#E8710A",
+          "content": "дії: рефакторинг, рецензування, додати тести",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "0105b9",
+          "x": 828,
+          "y": 316,
+          "fill": "#57606A",
+          "content": "з тестами: 3/6 · комітів за рік: 51",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "212611",
+          "x": 1185,
+          "y": 180,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#E8710A"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "64a834",
+          "x": 1185,
+          "y": 180,
+          "fill": "#E8710A",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "eb99dc",
+          "x": 1203,
+          "y": 204,
+          "fill": "#1B1F24",
+          "content": "shared",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "2a4e7a",
+          "x": 1203,
+          "y": 238,
+          "fill": "#57606A",
+          "content": "10 файлів · 480 SLOC · max V(G) 3",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "bcf7f1",
+          "x": 1203,
+          "y": 264,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: user.schema.ts (0.71)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "a379aa",
+          "x": 1203,
+          "y": 290,
+          "fill": "#E8710A",
+          "content": "дії: рецензування, додати тести",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "ddb394",
+          "x": 1203,
+          "y": 316,
+          "fill": "#57606A",
+          "content": "з тестами: 0/10 · комітів за рік: 43",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "4b631a",
+          "x": 60,
+          "y": 410,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#E8710A"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "740993",
+          "x": 60,
+          "y": 410,
+          "fill": "#E8710A",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "28867e",
+          "x": 78,
+          "y": 434,
+          "fill": "#1B1F24",
+          "content": "api/lots",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "f1a3ef",
+          "x": 78,
+          "y": 468,
+          "fill": "#57606A",
+          "content": "22 файлів · 1253 SLOC · max V(G) 10",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "1848d8",
+          "x": 78,
+          "y": 494,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: lots.service.ts (0.70)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "0aa338",
+          "x": 78,
+          "y": 520,
+          "fill": "#E8710A",
+          "content": "дії: додати тести",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "54ecb6",
+          "x": 78,
+          "y": 546,
+          "fill": "#57606A",
+          "content": "з тестами: 2/22 · комітів за рік: 48",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "4588c0",
+          "x": 435,
+          "y": 410,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#E8710A"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "f549af",
+          "x": 435,
+          "y": 410,
+          "fill": "#E8710A",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "ed8aaf",
+          "x": 453,
+          "y": 434,
+          "fill": "#1B1F24",
+          "content": "frontend",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "b020a4",
+          "x": 453,
+          "y": 468,
+          "fill": "#57606A",
+          "content": "6 файлів · 387 SLOC · max V(G) 8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "f0aa78",
+          "x": 453,
+          "y": 494,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: SignIn.tsx (0.66)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "7b4954",
+          "x": 453,
+          "y": 520,
+          "fill": "#E8710A",
+          "content": "дії: додати тести",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "c06931",
+          "x": 453,
+          "y": 546,
+          "fill": "#57606A",
+          "content": "з тестами: 0/6 · комітів за рік: 13",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "f58d5c",
+          "x": 810,
+          "y": 410,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#E8710A"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "cc383e",
+          "x": 810,
+          "y": 410,
+          "fill": "#E8710A",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "f6ff3d",
+          "x": 828,
+          "y": 434,
+          "fill": "#1B1F24",
+          "content": "api/user",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "93870c",
+          "x": 828,
+          "y": 468,
+          "fill": "#57606A",
+          "content": "4 файлів · 161 SLOC · max V(G) 3",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "eb0e3f",
+          "x": 828,
+          "y": 494,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: user.service.ts (0.64)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "4ed7e7",
+          "x": 828,
+          "y": 520,
+          "fill": "#E8710A",
+          "content": "дії: рецензування",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "115248",
+          "x": 828,
+          "y": 546,
+          "fill": "#57606A",
+          "content": "з тестами: 2/4 · комітів за рік: 21",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "60cb48",
+          "x": 1185,
+          "y": 410,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#E8710A"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "1ec93f",
+          "x": 1185,
+          "y": 410,
+          "fill": "#E8710A",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "865be3",
+          "x": 1203,
+          "y": 434,
+          "fill": "#1B1F24",
+          "content": "api/auth",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "e9175e",
+          "x": 1203,
+          "y": 468,
+          "fill": "#57606A",
+          "content": "27 файлів · 1324 SLOC · max V(G) 11",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "d73593",
+          "x": 1203,
+          "y": 494,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: drizzle-authentication.store.ts (0.61)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "61315f",
+          "x": 1203,
+          "y": 520,
+          "fill": "#57606A",
+          "content": "дії: немає",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "13dcff",
+          "x": 1203,
+          "y": 546,
+          "fill": "#57606A",
+          "content": "з тестами: 7/27 · комітів за рік: 54",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "5cdd94",
+          "x": 60,
+          "y": 640,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#E8710A"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "04b9b6",
+          "x": 60,
+          "y": 640,
+          "fill": "#E8710A",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "6c2d87",
+          "x": 78,
+          "y": 664,
+          "fill": "#1B1F24",
+          "content": "api/config",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "326cda",
+          "x": 78,
+          "y": 698,
+          "fill": "#57606A",
+          "content": "3 файлів · 154 SLOC · max V(G) 3",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "76f22d",
+          "x": 78,
+          "y": 724,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: config.ts (0.60)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "9d7202",
+          "x": 78,
+          "y": 750,
+          "fill": "#57606A",
+          "content": "дії: немає",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "4104b0",
+          "x": 78,
+          "y": 776,
+          "fill": "#57606A",
+          "content": "з тестами: 1/3 · комітів за рік: 8",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "05eeaf",
+          "x": 435,
+          "y": 640,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#C9A400"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "019641",
+          "x": 435,
+          "y": 640,
+          "fill": "#C9A400",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "beb75c",
+          "x": 453,
+          "y": 664,
+          "fill": "#1B1F24",
+          "content": "api/queue",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "65a2a6",
+          "x": 453,
+          "y": 698,
+          "fill": "#57606A",
+          "content": "2 файлів · 27 SLOC · max V(G) 1",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "c7c1f2",
+          "x": 453,
+          "y": 724,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: queue.module.ts (0.51)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "13136f",
+          "x": 453,
+          "y": 750,
+          "fill": "#C9A400",
+          "content": "дії: дублювання",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "358fa7",
+          "x": 453,
+          "y": 776,
+          "fill": "#57606A",
+          "content": "з тестами: 0/2 · комітів за рік: 4",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "ac3237",
+          "x": 810,
+          "y": 640,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#C9A400"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "7416ee",
+          "x": 810,
+          "y": 640,
+          "fill": "#C9A400",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "600990",
+          "x": 828,
+          "y": 664,
+          "fill": "#1B1F24",
+          "content": "api/common",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "f3a38f",
+          "x": 828,
+          "y": 698,
+          "fill": "#57606A",
+          "content": "8 файлів · 94 SLOC · max V(G) 2",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "a189af",
+          "x": 828,
+          "y": 724,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: consts.ts (0.50)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "b97f10",
+          "x": 828,
+          "y": 750,
+          "fill": "#57606A",
+          "content": "дії: немає",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "5abeb3",
+          "x": 828,
+          "y": 776,
+          "fill": "#57606A",
+          "content": "з тестами: 0/8 · комітів за рік: 14",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "d29aff",
+          "x": 1185,
+          "y": 640,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#2E7D32"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "0643bb",
+          "x": 1185,
+          "y": 640,
+          "fill": "#2E7D32",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "12dcbe",
+          "x": 1203,
+          "y": 664,
+          "fill": "#1B1F24",
+          "content": "commitlint.config.mjs",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "3ee513",
+          "x": 1203,
+          "y": 698,
+          "fill": "#57606A",
+          "content": "1 файлів · 3 SLOC · max V(G) 0",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "cf68b4",
+          "x": 1203,
+          "y": 724,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: commitlint.config.mjs (0.31)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "f518fc",
+          "x": 1203,
+          "y": 750,
+          "fill": "#57606A",
+          "content": "дії: немає",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "1b6acd",
+          "x": 1203,
+          "y": 776,
+          "fill": "#57606A",
+          "content": "з тестами: 0/1 · комітів за рік: 1",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        }
+      ]
+    }
+  ]
+}

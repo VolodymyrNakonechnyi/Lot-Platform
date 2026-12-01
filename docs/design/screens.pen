@@ -1,0 +1,1888 @@
+{
+  "version": "2.11",
+  "children": [
+    {
+      "type": "frame",
+      "id": "d5364b",
+      "x": 0,
+      "y": 0,
+      "name": "Sign in",
+      "clip": true,
+      "width": 1280,
+      "height": 800,
+      "fill": "#F5F7FA",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "3401b8",
+          "x": 440,
+          "y": 120,
+          "fill": "#FFFFFF",
+          "width": 400,
+          "height": 520,
+          "cornerRadius": 16,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "9ec1b4",
+          "x": 480,
+          "y": 160,
+          "fill": "#1B1F24",
+          "content": "Вхід",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "539a85",
+          "x": 480,
+          "y": 204,
+          "fill": "#57606A",
+          "content": "Аукціонна платформа Lot-Platform",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "43f424",
+          "x": 480,
+          "y": 250,
+          "fill": "#57606A",
+          "content": "Електронна пошта",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "d7f28c",
+          "x": 480,
+          "y": 272,
+          "fill": "#FFFFFF",
+          "width": 320,
+          "height": 44,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "59d63b",
+          "x": 492,
+          "y": 284,
+          "fill": "#1B1F24",
+          "content": "olena@example.com",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "fd715f",
+          "x": 480,
+          "y": 330,
+          "fill": "#57606A",
+          "content": "Пароль",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "77e5b1",
+          "x": 480,
+          "y": 352,
+          "fill": "#FFFFFF",
+          "width": 320,
+          "height": 44,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "e5df78",
+          "x": 492,
+          "y": 364,
+          "fill": "#1B1F24",
+          "content": "••••••••••",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "7dc1bf",
+          "x": 480,
+          "y": 420,
+          "fill": "#1F6FEB",
+          "width": 320,
+          "height": 46,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "147d1c",
+          "x": 498,
+          "y": 433,
+          "fill": "#FFFFFF",
+          "content": "Увійти",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "64fc14",
+          "x": 480,
+          "y": 480,
+          "fill": "#FFFFFF",
+          "width": 320,
+          "height": 46,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "da219c",
+          "x": 498,
+          "y": 493,
+          "fill": "#1F6FEB",
+          "content": "Надіслати magic link",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "75c2d7",
+          "x": 480,
+          "y": 548,
+          "fill": "#1F6FEB",
+          "content": "Увійти через Google · Забули пароль?",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "1b41f2",
+          "x": 480,
+          "y": 590,
+          "fill": "#57606A",
+          "content": "Після 5 невдалих спроб – пауза (throttler)",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "37ce05",
+      "x": 1340,
+      "y": 0,
+      "name": "Lot catalogue",
+      "clip": true,
+      "width": 1280,
+      "height": 800,
+      "fill": "#FFFFFF",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "381f55",
+          "x": 0,
+          "y": 0,
+          "fill": "#FFFFFF",
+          "width": 1280,
+          "height": 64,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "680e3a",
+          "x": 32,
+          "y": 18,
+          "fill": "#1F6FEB",
+          "content": "Lot-Platform",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "31fc4e",
+          "x": 240,
+          "y": 22,
+          "fill": "#57606A",
+          "content": "Каталог    Мої лоти    Модерація",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "0ef47a",
+          "x": 1080,
+          "y": 22,
+          "fill": "#57606A",
+          "content": "olena@example.com",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "f20d68",
+          "x": 32,
+          "y": 92,
+          "fill": "#1B1F24",
+          "content": "Каталог лотів",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "738642",
+          "x": 32,
+          "y": 150,
+          "fill": "#F5F7FA",
+          "width": 260,
+          "height": 600,
+          "cornerRadius": 8,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "299efe",
+          "x": 52,
+          "y": 170,
+          "fill": "#1B1F24",
+          "content": "Категорії",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "2f73bf",
+          "x": 52,
+          "y": 206,
+          "fill": "#57606A",
+          "content": "Електроніка\nМеблі\nКолекціонування\nТранспорт",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "fef5ef",
+          "x": 320,
+          "y": 150,
+          "fill": "#FFFFFF",
+          "width": 290,
+          "height": 280,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "31de9f",
+          "x": 332,
+          "y": 162,
+          "fill": "#F5F7FA",
+          "width": 266,
+          "height": 130,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "1b76f1",
+          "x": 338,
+          "y": 306,
+          "fill": "#1B1F24",
+          "content": "Годинник Omega 1968",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "241020",
+          "x": 338,
+          "y": 338,
+          "fill": "#2E7D32",
+          "width": 112,
+          "height": 28,
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "989bae",
+          "x": 352,
+          "y": 343,
+          "fill": "#FFFFFF",
+          "content": "published",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "3c4206",
+          "x": 338,
+          "y": 378,
+          "fill": "#1B1F24",
+          "content": "Поточна ставка: 12 400 ₴",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "0105b9",
+          "x": 338,
+          "y": 400,
+          "fill": "#57606A",
+          "content": "До завершення: 2 дні 4 год",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "212611",
+          "x": 630,
+          "y": 150,
+          "fill": "#FFFFFF",
+          "width": 290,
+          "height": 280,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "64a834",
+          "x": 642,
+          "y": 162,
+          "fill": "#F5F7FA",
+          "width": 266,
+          "height": 130,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "eb99dc",
+          "x": 648,
+          "y": 306,
+          "fill": "#1B1F24",
+          "content": "Крісло Eames",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "b0f240",
+          "x": 648,
+          "y": 338,
+          "fill": "#2E7D32",
+          "width": 112,
+          "height": 28,
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "bcf7f1",
+          "x": 662,
+          "y": 343,
+          "fill": "#FFFFFF",
+          "content": "published",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "a379aa",
+          "x": 648,
+          "y": 378,
+          "fill": "#1B1F24",
+          "content": "Поточна ставка: 8 150 ₴",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "ddb394",
+          "x": 648,
+          "y": 400,
+          "fill": "#57606A",
+          "content": "До завершення: 5 год",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "4b631a",
+          "x": 940,
+          "y": 150,
+          "fill": "#FFFFFF",
+          "width": 290,
+          "height": 280,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "740993",
+          "x": 952,
+          "y": 162,
+          "fill": "#F5F7FA",
+          "width": 266,
+          "height": 130,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "28867e",
+          "x": 958,
+          "y": 306,
+          "fill": "#1B1F24",
+          "content": "Велосипед Brompton",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "209f54",
+          "x": 958,
+          "y": 338,
+          "fill": "#1565C0",
+          "width": 112,
+          "height": 28,
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "1848d8",
+          "x": 972,
+          "y": 343,
+          "fill": "#FFFFFF",
+          "content": "reserved",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "0aa338",
+          "x": 958,
+          "y": 378,
+          "fill": "#1B1F24",
+          "content": "Поточна ставка: 21 000 ₴",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "54ecb6",
+          "x": 958,
+          "y": 400,
+          "fill": "#57606A",
+          "content": "До завершення: завершено",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "4588c0",
+          "x": 320,
+          "y": 450,
+          "fill": "#FFFFFF",
+          "width": 290,
+          "height": 280,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "f549af",
+          "x": 332,
+          "y": 462,
+          "fill": "#F5F7FA",
+          "width": 266,
+          "height": 130,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "ed8aaf",
+          "x": 338,
+          "y": 606,
+          "fill": "#1B1F24",
+          "content": "Марки УНР, 12 шт",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "2da208",
+          "x": 338,
+          "y": 638,
+          "fill": "#2E7D32",
+          "width": 112,
+          "height": 28,
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "f0aa78",
+          "x": 352,
+          "y": 643,
+          "fill": "#FFFFFF",
+          "content": "published",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "7b4954",
+          "x": 338,
+          "y": 678,
+          "fill": "#1B1F24",
+          "content": "Поточна ставка: 3 300 ₴",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "c06931",
+          "x": 338,
+          "y": 700,
+          "fill": "#57606A",
+          "content": "До завершення: 1 день",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "f58d5c",
+          "x": 630,
+          "y": 450,
+          "fill": "#FFFFFF",
+          "width": 290,
+          "height": 280,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "cc383e",
+          "x": 642,
+          "y": 462,
+          "fill": "#F5F7FA",
+          "width": 266,
+          "height": 130,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "f6ff3d",
+          "x": 648,
+          "y": 606,
+          "fill": "#1B1F24",
+          "content": "Камера Leica M6",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "2a4d85",
+          "x": 648,
+          "y": 638,
+          "fill": "#6A1B9A",
+          "width": 112,
+          "height": 28,
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "eb0e3f",
+          "x": 662,
+          "y": 643,
+          "fill": "#FFFFFF",
+          "content": "sold",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "4ed7e7",
+          "x": 648,
+          "y": 678,
+          "fill": "#1B1F24",
+          "content": "Поточна ставка: 74 000 ₴",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "115248",
+          "x": 648,
+          "y": 700,
+          "fill": "#57606A",
+          "content": "До завершення: продано",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "60cb48",
+          "x": 940,
+          "y": 450,
+          "fill": "#FFFFFF",
+          "width": 290,
+          "height": 280,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "1ec93f",
+          "x": 952,
+          "y": 462,
+          "fill": "#F5F7FA",
+          "width": 266,
+          "height": 130,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "865be3",
+          "x": 958,
+          "y": 606,
+          "fill": "#1B1F24",
+          "content": "Платівка The Beatles",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "5ddfb2",
+          "x": 958,
+          "y": 638,
+          "fill": "#616161",
+          "width": 112,
+          "height": 28,
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "d73593",
+          "x": 972,
+          "y": 643,
+          "fill": "#FFFFFF",
+          "content": "expired",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "61315f",
+          "x": 958,
+          "y": 678,
+          "fill": "#1B1F24",
+          "content": "Поточна ставка: –",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "13dcff",
+          "x": 958,
+          "y": 700,
+          "fill": "#57606A",
+          "content": "До завершення: без ставок",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "3359f3",
+      "x": 2680,
+      "y": 0,
+      "name": "Lot page",
+      "clip": true,
+      "width": 1280,
+      "height": 800,
+      "fill": "#FFFFFF",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "04b9b6",
+          "x": 0,
+          "y": 0,
+          "fill": "#FFFFFF",
+          "width": 1280,
+          "height": 64,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "6c2d87",
+          "x": 32,
+          "y": 18,
+          "fill": "#1F6FEB",
+          "content": "Lot-Platform",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "326cda",
+          "x": 240,
+          "y": 22,
+          "fill": "#57606A",
+          "content": "Каталог    Мої лоти    Модерація",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "76f22d",
+          "x": 1080,
+          "y": 22,
+          "fill": "#57606A",
+          "content": "olena@example.com",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "9d7202",
+          "x": 32,
+          "y": 92,
+          "fill": "#1B1F24",
+          "content": "Годинник Omega Seamaster 1968",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "ab57b4",
+          "x": 32,
+          "y": 140,
+          "fill": "#2E7D32",
+          "width": 112,
+          "height": 28,
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "569c29",
+          "x": 46,
+          "y": 145,
+          "fill": "#FFFFFF",
+          "content": "published",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "019641",
+          "x": 32,
+          "y": 190,
+          "fill": "#F5F7FA",
+          "width": 600,
+          "height": 400,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "beb75c",
+          "x": 52,
+          "y": 610,
+          "fill": "#57606A",
+          "content": "Опис, атрибути категорії (бренд, рік, стан), способи доставки, політика повернення",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "a68964",
+          "x": 670,
+          "y": 140,
+          "fill": "#FFFFFF",
+          "width": 578,
+          "height": 300,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "c7c1f2",
+          "x": 694,
+          "y": 160,
+          "fill": "#57606A",
+          "content": "Поточна ставка",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "13136f",
+          "x": 694,
+          "y": 184,
+          "fill": "#1B1F24",
+          "content": "12 400 ₴",
+          "fontFamily": "Inter",
+          "fontSize": 34,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "358fa7",
+          "x": 694,
+          "y": 236,
+          "fill": "#1B1F24",
+          "content": "Мінімальна наступна ставка: 12 650 ₴ (крок 250 ₴)",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "453a0f",
+          "x": 694,
+          "y": 268,
+          "fill": "#57606A",
+          "content": "Ваша ставка, ₴",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "7416ee",
+          "x": 694,
+          "y": 290,
+          "fill": "#FFFFFF",
+          "width": 300,
+          "height": 44,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "600990",
+          "x": 706,
+          "y": 302,
+          "fill": "#1B1F24",
+          "content": "12 650",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "e3c0be",
+          "x": 1010,
+          "y": 290,
+          "fill": "#1F6FEB",
+          "width": 210,
+          "height": 46,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "a189af",
+          "x": 1028,
+          "y": 303,
+          "fill": "#FFFFFF",
+          "content": "Зробити ставку",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "b97f10",
+          "x": 694,
+          "y": 360,
+          "fill": "#57606A",
+          "content": "До завершення: 2 дні 4 год · завершення 05.12.2026 18:00",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "5abeb3",
+          "x": 694,
+          "y": 384,
+          "fill": "#57606A",
+          "content": "Продавець не бачить форми ставки; для інших статусів форма вимкнена",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "d29aff",
+          "x": 670,
+          "y": 470,
+          "fill": "#FFFFFF",
+          "width": 578,
+          "height": 260,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "65bb03",
+          "x": 694,
+          "y": 490,
+          "fill": "#1B1F24",
+          "content": "Історія ставок",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "12dcbe",
+          "x": 694,
+          "y": 526,
+          "fill": "#1B1F24",
+          "content": "12 400 ₴   ma***@gmail.com    сьогодні 14:02\n12 150 ₴   ol***@ukr.net      сьогодні 13:47\n11 900 ₴   ma***@gmail.com    вчора 21:15\n11 000 ₴   ig***@lnu.edu.ua   вчора 10:03",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "4085bb",
+          "x": 880,
+          "y": 740,
+          "fill": "#FFF3E0",
+          "width": 368,
+          "height": 48,
+          "cornerRadius": 8,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#E8710A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "cf68b4",
+          "x": 896,
+          "y": 754,
+          "fill": "#E8710A",
+          "content": "Вашу ставку перебили – лист надіслано",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "3997d3",
+      "x": 4020,
+      "y": 0,
+      "name": "Seller lot editor",
+      "clip": true,
+      "width": 1280,
+      "height": 800,
+      "fill": "#FFFFFF",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "cbd5cb",
+          "x": 0,
+          "y": 0,
+          "fill": "#FFFFFF",
+          "width": 1280,
+          "height": 64,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "29375d",
+          "x": 32,
+          "y": 18,
+          "fill": "#1F6FEB",
+          "content": "Lot-Platform",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "dfd081",
+          "x": 240,
+          "y": 22,
+          "fill": "#57606A",
+          "content": "Каталог    Мої лоти    Модерація",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "9b2e21",
+          "x": 1080,
+          "y": 22,
+          "fill": "#57606A",
+          "content": "olena@example.com",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "d04e4a",
+          "x": 32,
+          "y": 92,
+          "fill": "#1B1F24",
+          "content": "Новий лот",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "d285a5",
+          "x": 32,
+          "y": 150,
+          "fill": "#57606A",
+          "content": "Назва",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "0d70d9",
+          "x": 32,
+          "y": 172,
+          "fill": "#FFFFFF",
+          "width": 560,
+          "height": 44,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "b8791a",
+          "x": 44,
+          "y": 184,
+          "fill": "#1B1F24",
+          "content": "Годинник Omega Seamaster 1968",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "7187b5",
+          "x": 32,
+          "y": 230,
+          "fill": "#57606A",
+          "content": "Категорія",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "f59b55",
+          "x": 32,
+          "y": 252,
+          "fill": "#FFFFFF",
+          "width": 270,
+          "height": 44,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "cb63cf",
+          "x": 44,
+          "y": 264,
+          "fill": "#1B1F24",
+          "content": "Годинники",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "780f48",
+          "x": 322,
+          "y": 230,
+          "fill": "#57606A",
+          "content": "Стан (атрибут категорії)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "dc0ec1",
+          "x": 322,
+          "y": 252,
+          "fill": "#FFFFFF",
+          "width": 270,
+          "height": 44,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "2693e6",
+          "x": 334,
+          "y": 264,
+          "fill": "#1B1F24",
+          "content": "вживаний",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "241cc8",
+          "x": 32,
+          "y": 310,
+          "fill": "#57606A",
+          "content": "Стартова ціна, ₴",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "694d2d",
+          "x": 32,
+          "y": 332,
+          "fill": "#FFFFFF",
+          "width": 270,
+          "height": 44,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "da835f",
+          "x": 44,
+          "y": 344,
+          "fill": "#1B1F24",
+          "content": "10 000",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "7b55c2",
+          "x": 322,
+          "y": 310,
+          "fill": "#57606A",
+          "content": "Крок ставки, ₴",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "7a0f05",
+          "x": 322,
+          "y": 332,
+          "fill": "#FFFFFF",
+          "width": 270,
+          "height": 44,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "62509a",
+          "x": 334,
+          "y": 344,
+          "fill": "#1B1F24",
+          "content": "250",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "02aea0",
+          "x": 32,
+          "y": 390,
+          "fill": "#57606A",
+          "content": "Початок",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "25918b",
+          "x": 32,
+          "y": 412,
+          "fill": "#FFFFFF",
+          "width": 270,
+          "height": 44,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "c8740e",
+          "x": 44,
+          "y": 424,
+          "fill": "#1B1F24",
+          "content": "01.12.2026 10:00",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "fcbfbe",
+          "x": 322,
+          "y": 390,
+          "fill": "#57606A",
+          "content": "Завершення",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "bc37f9",
+          "x": 322,
+          "y": 412,
+          "fill": "#FFFFFF",
+          "width": 270,
+          "height": 44,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "17be79",
+          "x": 334,
+          "y": 424,
+          "fill": "#1B1F24",
+          "content": "05.12.2026 18:00",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "f4b98c",
+          "x": 640,
+          "y": 150,
+          "fill": "#F5F7FA",
+          "width": 600,
+          "height": 300,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "4f36a9",
+          "x": 660,
+          "y": 170,
+          "fill": "#1B1F24",
+          "content": "Зображення (S3)",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "ffb9ae",
+          "x": 660,
+          "y": 206,
+          "fill": "#57606A",
+          "content": "Перетягніть файли: JPEG / PNG / WebP, до 10 МБ",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "050041",
+          "x": 32,
+          "y": 500,
+          "fill": "#FFFFFF",
+          "width": 250,
+          "height": 46,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "91877d",
+          "x": 50,
+          "y": 513,
+          "fill": "#1F6FEB",
+          "content": "Зберегти чернетку",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "bc8ca6",
+          "x": 300,
+          "y": 500,
+          "fill": "#1F6FEB",
+          "width": 290,
+          "height": 46,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "694753",
+          "x": 318,
+          "y": 513,
+          "fill": "#FFFFFF",
+          "content": "Надіслати на модерацію",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "c2e078",
+          "x": 32,
+          "y": 570,
+          "fill": "#57606A",
+          "content": "draft → pending; після схвалення адміністратором – published",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "960c8e",
+      "x": 5360,
+      "y": 0,
+      "name": "Moderation queue",
+      "clip": true,
+      "width": 1280,
+      "height": 800,
+      "fill": "#FFFFFF",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "36a620",
+          "x": 0,
+          "y": 0,
+          "fill": "#FFFFFF",
+          "width": 1280,
+          "height": 64,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "0de6f5",
+          "x": 32,
+          "y": 18,
+          "fill": "#1F6FEB",
+          "content": "Lot-Platform",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "962453",
+          "x": 240,
+          "y": 22,
+          "fill": "#57606A",
+          "content": "Каталог    Мої лоти    Модерація",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "08db31",
+          "x": 1080,
+          "y": 22,
+          "fill": "#57606A",
+          "content": "olena@example.com",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "899815",
+          "x": 32,
+          "y": 92,
+          "fill": "#1B1F24",
+          "content": "Модерація",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "264734",
+          "x": 32,
+          "y": 150,
+          "fill": "#F5F7FA",
+          "width": 1216,
+          "height": 50,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "672817",
+          "x": 52,
+          "y": 165,
+          "fill": "#1B1F24",
+          "content": "Лот                               Продавець            Подано             Статус        Дії",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "80a5b0",
+          "x": 32,
+          "y": 210,
+          "fill": "#FFFFFF",
+          "width": 1216,
+          "height": 60,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "cde0a4",
+          "x": 52,
+          "y": 228,
+          "fill": "#1B1F24",
+          "content": "Годинник Omega 1968               olena                01.12 10:04        ",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "da1d15",
+          "x": 790,
+          "y": 226,
+          "fill": "#F9A825",
+          "width": 112,
+          "height": 28,
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "9704ed",
+          "x": 804,
+          "y": 231,
+          "fill": "#FFFFFF",
+          "content": "pending",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "0b1d78",
+          "x": 960,
+          "y": 217,
+          "fill": "#2E7D32",
+          "width": 120,
+          "height": 46,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "a4be40",
+          "x": 978,
+          "y": 230,
+          "fill": "#FFFFFF",
+          "content": "Схвалити",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "523e68",
+          "x": 1096,
+          "y": 217,
+          "fill": "#B3261E",
+          "width": 130,
+          "height": 46,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "b4a2d0",
+          "x": 1114,
+          "y": 230,
+          "fill": "#FFFFFF",
+          "content": "Відхилити",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "58a420",
+          "x": 32,
+          "y": 280,
+          "fill": "#FFFFFF",
+          "width": 1216,
+          "height": 60,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "e89ca8",
+          "x": 52,
+          "y": 298,
+          "fill": "#1B1F24",
+          "content": "Крісло Eames                      taras                30.11 19:30        ",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "bc0365",
+          "x": 790,
+          "y": 296,
+          "fill": "#F9A825",
+          "width": 112,
+          "height": 28,
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "701baa",
+          "x": 804,
+          "y": 301,
+          "fill": "#FFFFFF",
+          "content": "pending",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "89c452",
+          "x": 960,
+          "y": 287,
+          "fill": "#2E7D32",
+          "width": 120,
+          "height": 46,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "d9a0aa",
+          "x": 978,
+          "y": 300,
+          "fill": "#FFFFFF",
+          "content": "Схвалити",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "48616b",
+          "x": 1096,
+          "y": 287,
+          "fill": "#B3261E",
+          "width": 130,
+          "height": 46,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "97109c",
+          "x": 1114,
+          "y": 300,
+          "fill": "#FFFFFF",
+          "content": "Відхилити",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "b7c829",
+          "x": 32,
+          "y": 350,
+          "fill": "#FFFFFF",
+          "width": 1216,
+          "height": 60,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1.5,
+            "fill": "#D0D7DE"
+          }
+        },
+        {
+          "type": "text",
+          "id": "cfa086",
+          "x": 52,
+          "y": 368,
+          "fill": "#1B1F24",
+          "content": "iPhone 17 «новий»                 x_trader             30.11 08:12        ",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "6cd03e",
+          "x": 790,
+          "y": 366,
+          "fill": "#C62828",
+          "width": 112,
+          "height": 28,
+          "cornerRadius": 14
+        },
+        {
+          "type": "text",
+          "id": "91ff9b",
+          "x": 804,
+          "y": 371,
+          "fill": "#FFFFFF",
+          "content": "blocked",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "1659aa",
+          "x": 960,
+          "y": 357,
+          "fill": "#1F6FEB",
+          "width": 120,
+          "height": 46,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "784e54",
+          "x": 978,
+          "y": 370,
+          "fill": "#FFFFFF",
+          "content": "Розблок.",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "9ad327",
+          "x": 1096,
+          "y": 357,
+          "fill": "#57606A",
+          "width": 130,
+          "height": 46,
+          "cornerRadius": 8
+        },
+        {
+          "type": "text",
+          "id": "d890c4",
+          "x": 1114,
+          "y": 370,
+          "fill": "#FFFFFF",
+          "content": "Деталі",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "6cbe1b",
+          "x": 32,
+          "y": 450,
+          "fill": "#57606A",
+          "content": "Доступ: AdminGuard (лише ROLE.ADMIN; роль MODERATOR зараз не має доступу)",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        }
+      ]
+    }
+  ]
+}
