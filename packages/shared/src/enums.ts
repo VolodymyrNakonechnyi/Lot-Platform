@@ -6,6 +6,15 @@ export const ROLE = {
 export type Role = (typeof ROLE)[keyof typeof ROLE];
 export const ROLES = Object.values(ROLE) as [Role, ...Role[]];
 
+export const ROLES_THAT_MODERATE: readonly Role[] = [
+  ROLE.ADMIN,
+  ROLE.MODERATOR,
+];
+
+export function canModerate(role: Role | null | undefined): boolean {
+  return role != null && ROLES_THAT_MODERATE.includes(role);
+}
+
 export const ATTRIBUTE_TYPE = {
   STRING: 'string',
   NUMBER: 'number',

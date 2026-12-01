@@ -32,7 +32,7 @@ import { Authenticate, CurrentUser, Public } from '@nestjs/authentication';
 import { ZodSerializerDto } from 'nestjs-zod';
 import { SkipThrottle } from '@nestjs/throttler';
 import { LotsService } from './lots.service';
-import { AdminGuard } from '../common/guards/admin.guard';
+import { ModeratorGuard } from '../common/guards/moderator.guard';
 import { LotDetailsDto, LotSummariesDto } from './dto/lot.dto';
 
 @SkipThrottle()
@@ -51,7 +51,7 @@ export class LotsController {
 
   @Get('moderation')
   @Authenticate()
-  @UseGuards(AdminGuard)
+  @UseGuards(ModeratorGuard)
   @ZodSerializerDto(LotSummariesDto)
   async listLots(
     @Query({ schema: lotListQuerySchema }) query: LotListQueryDto,
@@ -125,7 +125,7 @@ export class LotsController {
 
   @Post(':id/approve')
   @Authenticate()
-  @UseGuards(AdminGuard)
+  @UseGuards(ModeratorGuard)
   @HttpCode(HttpStatus.OK)
   @ZodSerializerDto(LotDetailsDto)
   async approveLot(
@@ -136,7 +136,7 @@ export class LotsController {
 
   @Post(':id/reject')
   @Authenticate()
-  @UseGuards(AdminGuard)
+  @UseGuards(ModeratorGuard)
   @HttpCode(HttpStatus.OK)
   @ZodSerializerDto(LotDetailsDto)
   async rejectLot(
@@ -147,7 +147,7 @@ export class LotsController {
 
   @Post(':id/block')
   @Authenticate()
-  @UseGuards(AdminGuard)
+  @UseGuards(ModeratorGuard)
   @HttpCode(HttpStatus.OK)
   @ZodSerializerDto(LotDetailsDto)
   async blockLot(
@@ -158,7 +158,7 @@ export class LotsController {
 
   @Post(':id/unblock')
   @Authenticate()
-  @UseGuards(AdminGuard)
+  @UseGuards(ModeratorGuard)
   @HttpCode(HttpStatus.OK)
   @ZodSerializerDto(LotDetailsDto)
   async unblockLot(
