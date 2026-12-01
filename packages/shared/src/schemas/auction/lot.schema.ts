@@ -188,3 +188,30 @@ export const placeBidSchema = z.strictObject({
 });
 
 export type PlaceBidDto = z.infer<typeof placeBidSchema>;
+
+export const lotListQuerySchema = z.strictObject({
+  status: z.enum(LOT_STATUSES).optional(),
+  limit: z.coerce.number().int().min(1).max(100).default(50),
+});
+
+export type LotListQueryDto = z.infer<typeof lotListQuerySchema>;
+
+export const lotSummarySchema = lotDetailsSchema.pick({
+  id: true,
+  name: true,
+  status: true,
+  startPrice: true,
+  currentPrice: true,
+  bidCount: true,
+  startDate: true,
+  endDate: true,
+  createdAt: true,
+  category: true,
+  seller: true,
+});
+
+export type LotSummary = z.infer<typeof lotSummarySchema>;
+
+export type LotSummaryRow = z.input<typeof lotSummarySchema>;
+
+export const lotSummariesSchema = z.array(lotSummarySchema);

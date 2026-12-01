@@ -1,5 +1,9 @@
 import { eq, sql } from 'drizzle-orm';
-import type { LotDetailsRow } from '@app/contracts';
+import type {
+  LotDetailsRow,
+  LotListQueryDto,
+  LotSummaryRow,
+} from '@app/contracts';
 import { lots } from 'src/db/schema';
 import type { Database } from 'src/db/types';
 
@@ -73,4 +77,42 @@ export function prepareLotById(db: Database): PreparedLotQuery {
       },
     })
     .prepare('lot_by_id');
+}
+
+export async function listLotSummaries(
+  db: Database,
+  { status, limit }: LotListQueryDto,
+): Promise<LotSummaryRow[]> {
+  return await db.query.lots.findMany({
+    where: status ? eq(lots.status, status) : undefined,
+    orderBy: (lot, { desc }) => [desc(lot.createdAt)],
+    limit,
+    extras: (lot, { sql }) => ({
+      currentPrice:
+        sql<string>`coalesce((select max(b.amount) from bids b where b.lot_id = ${lot.id}), ${lot.startPrice})`.as(
+          'current_price',
+        ),
+      bidCount:
+        sql<number>`(select count(*)::int from bids b where b.lot_id = ${lot.id})`.as(
+          'bid_count',
+        ),
+    }),
+    columns: {
+      id: true,
+      name: true,
+      status: true,
+      startPrice: true,
+      startDate: true,
+      endDate: true,
+      createdAt: true,
+    },
+    with: {
+      category: {
+        columns: { id: true, name: true, slug: true, parentId: true },
+      },
+      seller: {
+        columns: { id: true, username: true, name: true, avatarUrl: true },
+      },
+    },
+  });
 }

@@ -17,6 +17,8 @@ import {
   type LotInputDto,
   type LotDetailsRow,
   type LotId,
+  type LotListQueryDto,
+  type LotSummaryRow,
   type LotStatus,
   type PublicUser,
   type UpdateLotDto,
@@ -38,7 +40,11 @@ import {
 import { type Database, type Transaction } from 'src/db/types';
 import { Cache, CACHE_MANAGER } from '@nestjs/cache-manager';
 import { CACHE_KEYS, CACHE_TTL } from 'src/common/cache';
-import { prepareLotById, type PreparedLotQuery } from './lots.queries';
+import {
+  listLotSummaries,
+  prepareLotById,
+  type PreparedLotQuery,
+} from './lots.queries';
 import {
   LotContext,
   type BidOutcome,
@@ -57,6 +63,10 @@ export class LotsService implements LotStatusStore {
     private readonly events: EventEmitter2,
   ) {
     this.lotById = prepareLotById(db);
+  }
+
+  async listLots(query: LotListQueryDto): Promise<LotSummaryRow[]> {
+    return await listLotSummaries(this.db, query);
   }
 
   async getLotById(id: string): Promise<LotDetailsRow> {

@@ -7,7 +7,7 @@ Online auction platform: sellers publish lots, buyers place bids, moderators app
 | Part      | Path                                 | Tech                                                                                                                                                                                  |
 | --------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | API       | `apps/api`                           | NestJS 12 on Fastify, Drizzle ORM + PostgreSQL, BullMQ + Redis (queues, cache, throttling), `@nestjs/authentication` (password, magic link, OIDC, MFA, sessions, JWT), `@nestjs/mail` |
-| Web       | `apps/frontend`                      | React 19, Vite 8, Zod, oxlint                                                                                                                                                         |
+| Web       | `apps/frontend`                      | React 19, Vite 8, TanStack Query, Zod, oxlint; admin panel at `/admin`                                                                                                                |
 | Contracts | `packages/shared` (`@app/contracts`) | Zod schemas, enums (`LOT_STATUS`, `ROLE`), DTO types shared by API and web                                                                                                            |
 | Infra     | `docker-compose.yml`                 | Postgres, Redis, Mailpit                                                                                                                                                              |
 

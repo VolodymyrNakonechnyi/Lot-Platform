@@ -8,16 +8,20 @@ import {
   Param,
   Post,
   Put,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import {
   createLotSchema,
   lotIdParamSchema,
+  lotListQuerySchema,
   placeBidSchema,
   updateLotSchema,
   type CreateLotDto,
   type LotDetailsRow,
   type LotIdParamDto,
+  type LotListQueryDto,
+  type LotSummaryRow,
   type PlaceBidDto,
   type PublicUser,
   type UpdateLotDto,
@@ -27,12 +31,22 @@ import { ZodSerializerDto } from 'nestjs-zod';
 import { SkipThrottle } from '@nestjs/throttler';
 import { LotsService } from './lots.service';
 import { AdminGuard } from '../common/guards/admin.guard';
-import { LotDetailsDto } from './dto/lot.dto';
+import { LotDetailsDto, LotSummariesDto } from './dto/lot.dto';
 
 @SkipThrottle()
 @Controller('lots')
 export class LotsController {
   constructor(private readonly lotsService: LotsService) {}
+
+  @Get()
+  @Authenticate()
+  @UseGuards(AdminGuard)
+  @ZodSerializerDto(LotSummariesDto)
+  async listLots(
+    @Query({ schema: lotListQuerySchema }) query: LotListQueryDto,
+  ): Promise<LotSummaryRow[]> {
+    return await this.lotsService.listLots(query);
+  }
 
   @Get(':id')
   @Public()
