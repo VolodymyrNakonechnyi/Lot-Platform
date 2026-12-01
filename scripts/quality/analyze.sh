@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
-OUT="${1:-$ROOT/.quality}"
-shift || true
+OUT="$ROOT/.quality"
+if [ $# -gt 0 ] && [ "${1#-}" = "$1" ]; then
+  OUT="$1"
+  shift
+fi
 if command -v codeqa >/dev/null 2>&1; then
   CODEQA=(codeqa)
 elif [ -n "${CODEQA_HOME:-}" ]; then

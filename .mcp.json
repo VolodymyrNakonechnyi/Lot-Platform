@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "pencil": {
-      "type": "stdio",
-      "command": "bash",
-      "args": ["scripts/mcp/pencil.sh", "--app", "visual_studio_code"]
-    }
-  }
-}

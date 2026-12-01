@@ -37,23 +37,33 @@ Commits follow Conventional Commits (`commitlint`), `husky` runs `lint-staged` a
 - Input and output validation lives in `packages/shared` Zod schemas; the API uses `nestjs-zod` pipes and the serializer interceptor. Do not validate by hand in controllers.
 - Money (`startPrice`, `minBidStep`, `bids.amount`) is `numeric` in Postgres and a string in TypeScript.
 
-## Agent team
+## Agent team (oh-my-pi)
 
-The team lives in `.omp/agents` (oh-my-pi) and shares skills from `.claude/skills` and MCP servers from `.mcp.json` (Pencil). Start it with:
+All AI configuration lives in `.omp/`: agents, skills, slash commands, stream rules, `RULES.md`, hooks, custom tools and `mcp.json` (Pencil, context7, chrome-devtools). Start the team with:
 
 ```bash
 omp "Run the quality-lead agent on the current branch"
 ```
 
-| Agent              | Role                                                                                                                                                                                                 |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `quality-lead`     | coordinator and decision agent: runs the measurement (`codeqa-analyze` skill), assigns work to specialists, merges their findings, applies the `quality-gate` skill, writes `docs/quality/REPORT.md` |
-| `architect`        | module boundaries, state machine, queues; keeps `docs/design/architecture.pen` in sync through Pencil                                                                                                |
-| `security-auditor` | auth, guards, throttling, secrets, uploads, bidding races                                                                                                                                            |
-| `test-engineer`    | writes and runs Jest specs for the riskiest modules without tests                                                                                                                                    |
-| `code-reviewer`    | reviews a diff against this guide and the `lot-domain` invariants                                                                                                                                    |
-| `ui-designer`      | Pencil screens in `docs/design/screens.pen`, checks React pages against them                                                                                                                         |
+| Agent               | Role                                                                                                                                          |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `quality-lead`      | coordinator and decision agent: runs `codeqa_analyze`, assigns work, merges findings, applies `quality-gate`, writes `docs/quality/REPORT.md` |
+| `architect`         | module boundaries, state machine, queues; keeps `docs/design/architecture.pen` in sync                                                        |
+| `security-auditor`  | auth, guards, throttling, secrets, uploads, bidding races (read-only)                                                                         |
+| `test-engineer`     | writes and runs Jest specs for the riskiest modules without tests                                                                             |
+| `code-reviewer`     | reviews a diff against this guide and the `lot-domain` invariants (read-only)                                                                 |
+| `ui-designer`       | Pencil frames in `docs/design/{client,admin}.pen`, checks the apps against them                                                               |
+| `frontend-engineer` | implements and fixes `apps/client` and `apps/admin`, verifies in the browser                                                                  |
+| `spec-steward`      | turns findings into OpenSpec changes, checks scenarios are implemented and tested                                                             |
 
-Skills: `codeqa-analyze`, `quality-gate`, `lot-domain`, `nestjs-conventions`, `pencil-design`.
+Skills (`.omp/skills`): `codeqa-analyze`, `quality-gate`, `lot-domain`, `nestjs-conventions`, `react-query-conventions`, `pencil-design`, `spec-driven-flow`, `ui-verification`, `ai-toolchain`, plus the OpenSpec skills (`openspec-*`). Custom tools: `project_status`, `codeqa_analyze`. Hooks block secrets, generated files, pushes to `main` and `--no-verify`, and format edited files.
 
 Agents propose; a human merges. No agent pushes to `main`.
+
+## Specs (OpenSpec)
+
+Behaviour is specified in `openspec/specs/<capability>/spec.md`; changes go through `openspec/changes/<name>/` (proposal, design, tasks, spec deltas) with `/opsx-propose`, `/opsx-apply`, `/opsx-archive`. See the `spec-driven-flow` skill.
+
+## Slash commands
+
+`ai-*` (lint, catalog, skill-new, skill-harvest, skill-eval, rule-new, agent-new, doctor, pack), `quality-*` (analyze, gate, review, tests-gap, security), `spec-*` (status, from-finding, backfill, verify), `design-*` (build, screen, sync-ui, screenshot), `dev-*` (up, seed-demo, endpoint, migration, commit), `opsx-*` (OpenSpec). After changing anything in `.omp/` run `pnpm ai:fix`; `pnpm ai:check` runs in pre-commit. Full list: `docs/ai/CATALOG.md`; authoring rules: the `ai-toolchain` skill.

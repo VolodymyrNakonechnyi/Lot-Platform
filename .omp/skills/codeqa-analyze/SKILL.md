@@ -9,6 +9,8 @@ codeqa runs its own analysis agents (repository, complexity via lizard, style vi
 
 ## Run
 
+In oh-my-pi call the `codeqa_analyze` tool (`.omp/tools/codeqa`): it runs the script below and returns the grade, the riskiest files, security findings and untested modules. Use the script directly for a snapshot of `main`:
+
 ```bash
 scripts/quality/analyze.sh            # working tree → .quality/report.{json,md,html}
 scripts/quality/analyze.sh .quality/main --at "$(git log -1 --format=%cI main)"   # state of main for comparison

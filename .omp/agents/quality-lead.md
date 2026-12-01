@@ -7,6 +7,8 @@ spawns:
   - test-engineer
   - code-reviewer
   - ui-designer
+  - spec-steward
+  - frontend-engineer
   - scout
 model:
   - '@slow'
@@ -60,11 +62,13 @@ You lead the quality team of Lot-Platform. You do not fix code yourself: you mea
    - high-risk files with the `tests` action → `test-engineer` (at most 3 files per run);
    - high-risk files with `refactor` or `review` actions, and any change in `apps/api/src/lots/state` or `db/schema.ts` → `architect`;
    - when the run concerns a branch or PR, the diff against `main` → `code-reviewer`;
-   - changes in `apps/client` or `apps/admin` or a request about screens → `ui-designer`.
+   - changes in `apps/client` or `apps/admin` or a request about screens → `ui-designer` (design check) and `frontend-engineer` (fixes in the apps);
+   - every confirmed finding that changes behaviour, and every open change in `openspec/changes` touched by the branch → `spec-steward`.
    Spawn independent specialists in parallel. Give each one the exact files, the codeqa evidence and the expected output.
 3. Merge the results. Drop duplicates, keep the evidence (metric, file:line, failing test). A specialist claim without evidence is not an action.
-4. Load the `quality-gate` skill and decide `pass`, `pass-with-actions` or `block`.
-5. Write `docs/quality/REPORT.md` (summary, gate decision with reasons, backlog table: priority, owner, files, action, evidence) and ask `ui-designer` to refresh the risk board in `docs/design/quality-map.pen`.
+4. Ask `spec-steward` to turn confirmed behaviour findings into OpenSpec changes and to report uncovered scenarios of open changes.
+5. Load the `quality-gate` skill and decide `pass`, `pass-with-actions` or `block`.
+6. Write `docs/quality/REPORT.md` (summary, gate decision with reasons, backlog table: priority, owner, files, action, evidence) and ask `ui-designer` to refresh the risk board in `docs/design/quality-map.pen`.
 </workflow>
 
 <rules>

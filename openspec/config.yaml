@@ -1,0 +1,37 @@
+schema: spec-driven
+
+context: |
+  Lot-Platform is an online auction: sellers create lots, administrators moderate them,
+  buyers bid, and the outbid leader gets an e-mail.
+  Monorepo (pnpm): apps/api (NestJS 12 on Fastify, Drizzle ORM + PostgreSQL, BullMQ + Redis),
+  apps/client (buyer/seller web app, React 19 + Vite + TanStack Query),
+  apps/admin (back office, same stack, separate origin),
+  packages/shared (@app/contracts: Zod schemas and enums shared by API and web).
+  The lot lifecycle is a State pattern (apps/api/src/lots/state); status changes are
+  compare-and-set. Money is numeric in Postgres and a string in TypeScript.
+  Commits follow Conventional Commits; hooks run prettier, oxlint and typecheck.
+  Domain rules live in the lot-domain skill; code conventions in nestjs-conventions and
+  react-query-conventions.
+
+rules:
+  proposal:
+    - Name the affected apps (api, client, admin, shared) and the capabilities in openspec/specs.
+    - State the risk for money, bidding races or authorization when they are touched.
+    - Keep it under 400 words and include a Non-goals section.
+  design:
+    - Put every new request or response shape in packages/shared as a Zod schema first.
+    - Describe lot status changes as transitions of the State pattern, never as direct updates.
+  tasks:
+    - Each task is one reviewable commit with a Conventional Commit subject.
+    - End with verification tasks - pnpm typecheck, pnpm lint, pnpm test and a codeqa run.
+  specs:
+    - Use SHALL/MUST and at least one WHEN/THEN scenario per requirement.
+
+operations:
+  apply:
+    guidance:
+      - Load lot-domain before touching lots or bids, nestjs-conventions for apps/api, react-query-conventions for apps/client and apps/admin.
+      - Run pnpm build:shared before typechecking the apps.
+  archive:
+    guidance:
+      - Re-run the quality-gate skill and paste the verdict into the archive summary.

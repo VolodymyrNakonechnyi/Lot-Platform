@@ -19,14 +19,27 @@
     "db:psql": "docker compose exec postgres psql -U user -d bullmq",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "db:seed:demo": "pnpm --filter ./apps/api db:seed:demo",
+    "ai:lint": "node scripts/ai/ai.mjs lint",
+    "ai:catalog": "node scripts/ai/ai.mjs catalog",
+    "ai:fix": "node scripts/ai/ai.mjs lint && node scripts/ai/ai.mjs catalog",
+    "ai:check": "node scripts/ai/ai.mjs check",
+    "ai:pack": "node scripts/ai/ai.mjs pack",
+    "ai:rules": "omp ttsr scan apps packages",
+    "spec:list": "openspec list --specs && openspec list",
+    "spec:validate": "openspec validate --all --strict --no-interactive",
+    "design:build": "python3 scripts/design/build_designs.py",
+    "quality": "scripts/quality/analyze.sh"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
+    "@fission-ai/openspec": "1.12.0",
     "@types/node": "^24.13.3",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
-    "prettier": "^3.4.2"
+    "prettier": "^3.4.2",
+    "yaml": "2.9.1"
   }
 }

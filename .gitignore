@@ -37,3 +37,6 @@ Thumbs.db
 # Quality reports (codeqa)
 .quality/
 __pycache__/
+
+# AI toolchain scratch
+.cache/
