@@ -10,13 +10,13 @@ Online auction platform: sellers publish lots, buyers place bids, moderators app
 | Client    | `apps/client`                        | buyer and seller app (port 5173): catalog, lot page, bidding, sign-in; React 19, Vite 8, TanStack Query, Zod, oxlint                                                                  |
 | Admin     | `apps/admin`                         | moderation and categories (port 5174, `ADMIN_ORIGIN`); same stack, admin role only                                                                                                    |
 | Contracts | `packages/shared` (`@app/contracts`) | Zod schemas, enums (`LOT_STATUS`, `ROLE`), DTO types shared by API and web                                                                                                            |
-| Infra     | `docker-compose.yml`                 | Postgres, Redis, Mailpit                                                                                                                                                              |
+| Infra     | `docker-compose.yml`                 | Postgres, Mailpit, MinIO (lot images, bucket `lot-images`); Redis runs on the host                                                                                                    |
 
 ## Commands
 
 ```bash
 pnpm install
-pnpm db:up                  # postgres + redis + mailpit
+pnpm db:up                  # postgres + mailpit + minio
 pnpm build:shared           # always before API/web typecheck
 pnpm dev:client             # http://localhost:5173
 pnpm dev:admin              # http://localhost:5174
@@ -31,11 +31,12 @@ Commits follow Conventional Commits (`commitlint`), `husky` runs `lint-staged` a
 
 ## Architecture rules
 
-- One NestJS module per bounded context: `auth`, `user`, `lots`, `categories`, `queue`, `mail`, `db`.
+- One NestJS module per bounded context: `auth`, `user`, `lots`, `categories`, `storage`, `queue`, `mail`, `db`.
 - Lot lifecycle is the State pattern in `apps/api/src/lots/state`: `LotContext` delegates to one state class per `LOT_STATUS`. A new transition is a method on every state; forbidden transitions throw `ConflictException`. Status changes go through `LotStatusStore.changeStatus(id, from, to)`, which is a compare-and-set (`WHERE status = from`).
 - Side effects (mail, notifications) leave the request path through `EventEmitter2` events → BullMQ producers → processors (`*.listener.ts`, `*-queue.producer.ts`, `*.processor.ts`).
 - Input and output validation lives in `packages/shared` Zod schemas; the API uses `nestjs-zod` pipes and the serializer interceptor. Do not validate by hand in controllers.
 - Money (`startPrice`, `minBidStep`, `bids.amount`) is `numeric` in Postgres and a string in TypeScript.
+- Lot images: the browser asks `POST /uploads/lot-images` for a presigned PUT URL (`apps/api/src/storage`), uploads straight to S3/MinIO and stores the returned `publicUrl` (under `CDN_BASE_URL`) in `images[].url`. The API never proxies file bytes.
 
 ## Agent team (oh-my-pi)
 

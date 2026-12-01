@@ -19,6 +19,7 @@ import {
   skills,
   tools,
 } from './lib.mjs';
+import { syncClaude } from './claude.mjs';
 
 const OMP_TOOLS = new Set([
   'read',
@@ -50,7 +51,6 @@ const BUILTIN_AGENTS = new Set([
   'oracle',
 ]);
 const FOREIGN_DIRS = [
-  '.claude',
   '.agents',
   '.cursor',
   '.codex',
@@ -58,9 +58,7 @@ const FOREIGN_DIRS = [
   '.github/skills',
   '.github/prompts',
   '.github/copilot-instructions.md',
-  '.mcp.json',
   'GEMINI.md',
-  'CLAUDE.md',
 ];
 
 function lint() {
@@ -377,6 +375,21 @@ function pack() {
   );
 }
 
+function claude(check) {
+  const stale = syncClaude(check, (text, name) =>
+    formatted(text, name.replaceAll('/', '__')),
+  );
+  if (!stale.length) {
+    console.log('claude code layer: up to date');
+    return true;
+  }
+  console.log(
+    `claude code layer: ${check ? 'out of date – run `pnpm ai:claude`' : 'updated'}`,
+  );
+  for (const file of stale) console.log(`  ${file}`);
+  return !check;
+}
+
 const [command = 'help', ...flags] = process.argv.slice(2);
 const summary = () =>
   `${skills().length} skills, ${agents().length} agents, ${commands().length} commands, ${rules().length} rules, ${hooks().length} hooks, ${tools().length} tools, ${Object.keys(mcpServers()).length} MCP servers`;
@@ -392,6 +405,8 @@ switch (command) {
   }
   case 'catalog':
     process.exit(catalog(flags.includes('--check')) ? 0 : 1);
+  case 'claude':
+    process.exit(claude(flags.includes('--check')) ? 0 : 1);
   case 'pack':
     pack();
     break;
@@ -404,6 +419,7 @@ switch (command) {
         : `lint: ${summary()}`,
     );
     const catalogued = catalog(true);
+    const claudeOk = claude(true);
     const spec = spawnSync(
       'pnpm',
       ['exec', 'openspec', 'validate', '--all', '--strict', '--no-interactive'],
@@ -415,7 +431,8 @@ switch (command) {
         : `openspec: invalid\n${spec.stdout}${spec.stderr}`,
     );
     const ttsr = flags.includes('--no-omp') ? true : ttsrSelfTest();
-    const ok = !problems.length && catalogued && spec.status === 0 && ttsr;
+    const ok =
+      !problems.length && catalogued && claudeOk && spec.status === 0 && ttsr;
     console.log(
       ok
         ? '✔ oh-my-pi setup is consistent'
@@ -424,10 +441,11 @@ switch (command) {
     process.exit(ok ? 0 : 1);
   }
   default:
-    console.log(`usage: node scripts/ai/ai.mjs <lint|catalog|pack|check> [--check] [--no-omp]
+    console.log(`usage: node scripts/ai/ai.mjs <lint|catalog|claude|pack|check> [--check] [--no-omp]
 
   lint      validate .omp skills, agents, commands, rules, hooks, tools and mcp.json
   catalog   regenerate docs/ai/CATALOG.md (--check: fail if stale)
+  claude    regenerate the Claude Code layer (CLAUDE.md, .claude/, .mcp.json) from .omp (--check: fail if stale)
   pack      bundle .omp into dist/ai/lot-platform-omp.tar.gz
-  check     lint + catalog --check + openspec validate + omp ttsr list (--no-omp in CI)`);
+  check     lint + catalog --check + claude --check + openspec validate + omp ttsr list (--no-omp in CI)`);
 }

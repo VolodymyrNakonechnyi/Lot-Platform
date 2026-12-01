@@ -116,6 +116,7 @@ Everything oh-my-pi loads in this repository. All sources live in `.omp/`; specs
 | spec   | `bidding`                           |
 | spec   | `categories`                        |
 | spec   | `lot-catalog`                       |
+| spec   | `lot-images`                        |
 | spec   | `lot-lifecycle`                     |
 | spec   | `lot-moderation`                    |
 | spec   | `web-client`                        |

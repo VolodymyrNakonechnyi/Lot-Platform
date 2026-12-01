@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm test)",
+      "Bash(pnpm build:shared)",
+      "Bash(pnpm ai:*)",
+      "Bash(pnpm spec:*)",
+      "Bash(pnpm quality)",
+      "Bash(pnpm design:build)",
+      "Bash(pnpm --filter ./apps/api test*)",
+      "Bash(node scripts/ai/status.mjs)",
+      "Bash(pnpm exec openspec list*)",
+      "Bash(pnpm exec openspec show*)",
+      "Bash(pnpm exec openspec validate*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ],
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.local)",
+      "Bash(git push origin main*)",
+      "Bash(git push * --no-verify*)",
+      "Bash(git commit * --no-verify*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR/scripts/ai/claude-hook.mjs\" pre"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR/scripts/ai/claude-hook.mjs\" post"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledMcpjsonServers": ["pencil", "context7", "chrome-devtools"]
+}

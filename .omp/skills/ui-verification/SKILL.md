@@ -18,6 +18,10 @@ pnpm dev:admin    # http://localhost:5174
 
 The API needs `WEB_ORIGIN=http://localhost:5173` and `ADMIN_ORIGIN=http://localhost:5174` in `apps/api/.env`, and non-empty `GOOGLE_CLIENT_ID/SECRET` (any placeholder works locally).
 
+## Storage
+
+Lot images live in MinIO, bucket `lot-images` with anonymous read. On the author's machine MinIO runs as a systemd service with TLS on https://localhost:9000 (console :9001); otherwise `docker compose up minio` starts one on the same ports. `apps/api/.env` needs `S3_ENDPOINT=https://localhost:9000`, the MinIO access keys and `CDN_BASE_URL=https://localhost:9000/lot-images`. Check an upload: `POST /uploads/lot-images` → PUT the file to `uploadUrl` with the returned headers → GET `publicUrl` returns 200.
+
 ## Demo accounts
 
 Password: `SEED_PASSWORD` from `apps/api/.env`.

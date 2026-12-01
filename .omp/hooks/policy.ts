@@ -53,6 +53,17 @@ export function checkPath(root: string, file: string): Verdict | undefined {
         'Lockfiles change through `pnpm add` / `pnpm install`, not by editing.',
     };
   }
+  if (
+    path === 'CLAUDE.md' ||
+    path === '.mcp.json' ||
+    path === '.claude/settings.json' ||
+    path.startsWith('.claude/agents/')
+  ) {
+    return {
+      block: true,
+      reason: `${path} is generated for Claude Code from .omp/; change .omp/ and run \`pnpm ai:claude\`.`,
+    };
+  }
   if (path.startsWith('docs/ai/CATALOG.md')) {
     return {
       block: true,

@@ -23,14 +23,16 @@
     "db:seed:demo": "pnpm --filter ./apps/api db:seed:demo",
     "ai:lint": "node scripts/ai/ai.mjs lint",
     "ai:catalog": "node scripts/ai/ai.mjs catalog",
-    "ai:fix": "node scripts/ai/ai.mjs lint && node scripts/ai/ai.mjs catalog",
+    "ai:fix": "node scripts/ai/ai.mjs lint && node scripts/ai/ai.mjs catalog && node scripts/ai/ai.mjs claude",
     "ai:check": "node scripts/ai/ai.mjs check",
     "ai:pack": "node scripts/ai/ai.mjs pack",
     "ai:rules": "omp ttsr scan apps packages",
     "spec:list": "openspec list --specs && openspec list",
     "spec:validate": "openspec validate --all --strict --no-interactive",
     "design:build": "python3 scripts/design/build_designs.py",
-    "quality": "scripts/quality/analyze.sh"
+    "quality": "scripts/quality/analyze.sh",
+    "ai:claude": "node scripts/ai/ai.mjs claude",
+    "ai:status": "node scripts/ai/status.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
