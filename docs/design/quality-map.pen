@@ -9,7 +9,7 @@
       "name": "Quality risk board",
       "clip": true,
       "width": 1600,
-      "height": 950,
+      "height": 1180,
       "fill": "#FFFFFF",
       "layout": "none",
       "children": [
@@ -19,7 +19,7 @@
           "x": 60,
           "y": 40,
           "fill": "#1B1F24",
-          "content": "Карта ризиків якості · оцінка C · індекс 64.5/100",
+          "content": "Карта ризиків якості · оцінка C · індекс 62.7/100",
           "fontFamily": "Inter",
           "fontSize": 30,
           "fontWeight": "700"
@@ -30,7 +30,7 @@
           "x": 60,
           "y": 84,
           "fill": "#57606A",
-          "content": "codeqa, знімок df4b2e5ff7 · файлів 98 · SLOC 5644 · модулів з тестами 18% · дублювання 2.8%",
+          "content": "codeqa, знімок af68bdee59 · файлів 115 · SLOC 6956 · модулів з тестами 16% · дублювання 4.0%",
           "fontFamily": "Inter",
           "fontSize": 16,
           "fontWeight": "normal"
@@ -131,7 +131,7 @@
           "stroke": {
             "align": "inside",
             "thickness": 3,
-            "fill": "#E8710A"
+            "fill": "#B3261E"
           }
         },
         {
@@ -139,7 +139,7 @@
           "id": "64fc14",
           "x": 60,
           "y": 180,
-          "fill": "#E8710A",
+          "fill": "#B3261E",
           "width": 355,
           "height": 10,
           "cornerRadius": 0
@@ -150,7 +150,7 @@
           "x": 78,
           "y": 204,
           "fill": "#1B1F24",
-          "content": "api/categories",
+          "content": "scripts",
           "fontFamily": "Inter",
           "fontSize": 20,
           "fontWeight": "700"
@@ -161,7 +161,7 @@
           "x": 78,
           "y": 238,
           "fill": "#57606A",
-          "content": "3 файлів · 566 SLOC · max V(G) 7",
+          "content": "2 файлів · 307 SLOC · max V(G) 17",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -172,7 +172,7 @@
           "x": 78,
           "y": 264,
           "fill": "#1B1F24",
-          "content": "найризикованіший: categories.service.ts (0.78)",
+          "content": "найризикованіший: build_designs.py (0.65)",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -182,8 +182,8 @@
           "id": "6218d0",
           "x": 78,
           "y": 290,
-          "fill": "#57606A",
-          "content": "дії: немає",
+          "fill": "#B3261E",
+          "content": "дії: лінтер, рефакторинг, усунути вразливість, додати тести",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -194,7 +194,7 @@
           "x": 78,
           "y": 316,
           "fill": "#57606A",
-          "content": "з тестами: 2/3 · комітів за рік: 10",
+          "content": "з тестами: 0/2 · комітів за рік: 3",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -230,7 +230,7 @@
           "x": 453,
           "y": 204,
           "fill": "#1B1F24",
-          "content": "api/core",
+          "content": "api/categories",
           "fontFamily": "Inter",
           "fontSize": 20,
           "fontWeight": "700"
@@ -241,7 +241,7 @@
           "x": 453,
           "y": 238,
           "fill": "#57606A",
-          "content": "6 файлів · 309 SLOC · max V(G) 2",
+          "content": "3 файлів · 566 SLOC · max V(G) 7",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -252,7 +252,7 @@
           "x": 453,
           "y": 264,
           "fill": "#1B1F24",
-          "content": "найризикованіший: app.module.ts (0.77)",
+          "content": "найризикованіший: categories.service.ts (0.78)",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -262,8 +262,8 @@
           "id": "299efe",
           "x": 453,
           "y": 290,
-          "fill": "#E8710A",
-          "content": "дії: рецензування, додати тести",
+          "fill": "#57606A",
+          "content": "дії: немає",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -274,7 +274,7 @@
           "x": 453,
           "y": 316,
           "fill": "#57606A",
-          "content": "з тестами: 1/6 · комітів за рік: 47",
+          "content": "з тестами: 2/3 · комітів за рік: 10",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -310,7 +310,7 @@
           "x": 828,
           "y": 204,
           "fill": "#1B1F24",
-          "content": "api/db",
+          "content": "api/core",
           "fontFamily": "Inter",
           "fontSize": 20,
           "fontWeight": "700"
@@ -321,7 +321,7 @@
           "x": 828,
           "y": 238,
           "fill": "#57606A",
-          "content": "6 файлів · 886 SLOC · max V(G) 13",
+          "content": "6 файлів · 311 SLOC · max V(G) 2",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -332,7 +332,7 @@
           "x": 828,
           "y": 264,
           "fill": "#1B1F24",
-          "content": "найризикованіший: schema.ts (0.75)",
+          "content": "найризикованіший: app.module.ts (0.76)",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -343,7 +343,7 @@
           "x": 828,
           "y": 290,
           "fill": "#E8710A",
-          "content": "дії: рефакторинг, рецензування, додати тести",
+          "content": "дії: рецензування, додати тести",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -354,7 +354,7 @@
           "x": 828,
           "y": 316,
           "fill": "#57606A",
-          "content": "з тестами: 3/6 · комітів за рік: 51",
+          "content": "з тестами: 1/6 · комітів за рік: 49",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -390,7 +390,7 @@
           "x": 1203,
           "y": 204,
           "fill": "#1B1F24",
-          "content": "shared",
+          "content": "api/db",
           "fontFamily": "Inter",
           "fontSize": 20,
           "fontWeight": "700"
@@ -401,7 +401,7 @@
           "x": 1203,
           "y": 238,
           "fill": "#57606A",
-          "content": "10 файлів · 480 SLOC · max V(G) 3",
+          "content": "6 файлів · 886 SLOC · max V(G) 13",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -412,7 +412,7 @@
           "x": 1203,
           "y": 264,
           "fill": "#1B1F24",
-          "content": "найризикованіший: user.schema.ts (0.71)",
+          "content": "найризикованіший: schema.ts (0.74)",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -423,7 +423,7 @@
           "x": 1203,
           "y": 290,
           "fill": "#E8710A",
-          "content": "дії: рецензування, додати тести",
+          "content": "дії: рефакторинг, рецензування, додати тести",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -434,7 +434,7 @@
           "x": 1203,
           "y": 316,
           "fill": "#57606A",
-          "content": "з тестами: 0/10 · комітів за рік: 43",
+          "content": "з тестами: 3/6 · комітів за рік: 51",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -481,7 +481,7 @@
           "x": 78,
           "y": 468,
           "fill": "#57606A",
-          "content": "22 файлів · 1253 SLOC · max V(G) 10",
+          "content": "22 файлів · 1342 SLOC · max V(G) 10",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -503,7 +503,7 @@
           "x": 78,
           "y": 520,
           "fill": "#E8710A",
-          "content": "дії: додати тести",
+          "content": "дії: дублювання, рецензування, додати тести",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -514,7 +514,7 @@
           "x": 78,
           "y": 546,
           "fill": "#57606A",
-          "content": "з тестами: 2/22 · комітів за рік: 48",
+          "content": "з тестами: 2/22 · комітів за рік: 55",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -550,7 +550,7 @@
           "x": 453,
           "y": 434,
           "fill": "#1B1F24",
-          "content": "frontend",
+          "content": "shared",
           "fontFamily": "Inter",
           "fontSize": 20,
           "fontWeight": "700"
@@ -561,7 +561,7 @@
           "x": 453,
           "y": 468,
           "fill": "#57606A",
-          "content": "6 файлів · 387 SLOC · max V(G) 8",
+          "content": "10 файлів · 505 SLOC · max V(G) 3",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -572,7 +572,7 @@
           "x": 453,
           "y": 494,
           "fill": "#1B1F24",
-          "content": "найризикованіший: SignIn.tsx (0.66)",
+          "content": "найризикованіший: user.schema.ts (0.70)",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -583,7 +583,7 @@
           "x": 453,
           "y": 520,
           "fill": "#E8710A",
-          "content": "дії: додати тести",
+          "content": "дії: рецензування, додати тести",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -594,7 +594,7 @@
           "x": 453,
           "y": 546,
           "fill": "#57606A",
-          "content": "з тестами: 0/6 · комітів за рік: 13",
+          "content": "з тестами: 0/10 · комітів за рік: 45",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -652,7 +652,7 @@
           "x": 828,
           "y": 494,
           "fill": "#1B1F24",
-          "content": "найризикованіший: user.service.ts (0.64)",
+          "content": "найризикованіший: user.service.ts (0.62)",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -790,7 +790,7 @@
           "x": 78,
           "y": 664,
           "fill": "#1B1F24",
-          "content": "api/config",
+          "content": "client",
           "fontFamily": "Inter",
           "fontSize": 20,
           "fontWeight": "700"
@@ -801,7 +801,7 @@
           "x": 78,
           "y": 698,
           "fill": "#57606A",
-          "content": "3 файлів · 154 SLOC · max V(G) 3",
+          "content": "13 файлів · 772 SLOC · max V(G) 12",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -812,7 +812,7 @@
           "x": 78,
           "y": 724,
           "fill": "#1B1F24",
-          "content": "найризикованіший: config.ts (0.60)",
+          "content": "найризикованіший: SignIn.tsx (0.60)",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -822,8 +822,8 @@
           "id": "9d7202",
           "x": 78,
           "y": 750,
-          "fill": "#57606A",
-          "content": "дії: немає",
+          "fill": "#E8710A",
+          "content": "дії: дублювання, рефакторинг, додати тести",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -834,7 +834,7 @@
           "x": 78,
           "y": 776,
           "fill": "#57606A",
-          "content": "з тестами: 1/3 · комітів за рік: 8",
+          "content": "з тестами: 0/13 · комітів за рік: 13",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -851,7 +851,7 @@
           "stroke": {
             "align": "inside",
             "thickness": 3,
-            "fill": "#C9A400"
+            "fill": "#E8710A"
           }
         },
         {
@@ -859,7 +859,7 @@
           "id": "019641",
           "x": 435,
           "y": 640,
-          "fill": "#C9A400",
+          "fill": "#E8710A",
           "width": 355,
           "height": 10,
           "cornerRadius": 0
@@ -870,7 +870,7 @@
           "x": 453,
           "y": 664,
           "fill": "#1B1F24",
-          "content": "api/queue",
+          "content": "api/config",
           "fontFamily": "Inter",
           "fontSize": 20,
           "fontWeight": "700"
@@ -881,7 +881,7 @@
           "x": 453,
           "y": 698,
           "fill": "#57606A",
-          "content": "2 файлів · 27 SLOC · max V(G) 1",
+          "content": "3 файлів · 157 SLOC · max V(G) 3",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -892,7 +892,7 @@
           "x": 453,
           "y": 724,
           "fill": "#1B1F24",
-          "content": "найризикованіший: queue.module.ts (0.51)",
+          "content": "найризикованіший: config.ts (0.60)",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -902,8 +902,8 @@
           "id": "13136f",
           "x": 453,
           "y": 750,
-          "fill": "#C9A400",
-          "content": "дії: дублювання",
+          "fill": "#57606A",
+          "content": "дії: немає",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -914,7 +914,7 @@
           "x": 453,
           "y": 776,
           "fill": "#57606A",
-          "content": "з тестами: 0/2 · комітів за рік: 4",
+          "content": "з тестами: 1/3 · комітів за рік: 11",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -950,7 +950,7 @@
           "x": 828,
           "y": 664,
           "fill": "#1B1F24",
-          "content": "api/common",
+          "content": "admin",
           "fontFamily": "Inter",
           "fontSize": 20,
           "fontWeight": "700"
@@ -961,7 +961,7 @@
           "x": 828,
           "y": 698,
           "fill": "#57606A",
-          "content": "8 файлів · 94 SLOC · max V(G) 2",
+          "content": "8 файлів · 501 SLOC · max V(G) 9",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -972,7 +972,7 @@
           "x": 828,
           "y": 724,
           "fill": "#1B1F24",
-          "content": "найризикованіший: consts.ts (0.50)",
+          "content": "найризикованіший: LotsPage.tsx (0.57)",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -982,8 +982,8 @@
           "id": "b97f10",
           "x": 828,
           "y": 750,
-          "fill": "#57606A",
-          "content": "дії: немає",
+          "fill": "#C9A400",
+          "content": "дії: дублювання",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -994,7 +994,7 @@
           "x": 828,
           "y": 776,
           "fill": "#57606A",
-          "content": "з тестами: 0/8 · комітів за рік: 14",
+          "content": "з тестами: 0/8 · комітів за рік: 8",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -1011,7 +1011,7 @@
           "stroke": {
             "align": "inside",
             "thickness": 3,
-            "fill": "#2E7D32"
+            "fill": "#C9A400"
           }
         },
         {
@@ -1019,7 +1019,7 @@
           "id": "0643bb",
           "x": 1185,
           "y": 640,
-          "fill": "#2E7D32",
+          "fill": "#C9A400",
           "width": 355,
           "height": 10,
           "cornerRadius": 0
@@ -1030,7 +1030,7 @@
           "x": 1203,
           "y": 664,
           "fill": "#1B1F24",
-          "content": "commitlint.config.mjs",
+          "content": "api/queue",
           "fontFamily": "Inter",
           "fontSize": 20,
           "fontWeight": "700"
@@ -1041,7 +1041,7 @@
           "x": 1203,
           "y": 698,
           "fill": "#57606A",
-          "content": "1 файлів · 3 SLOC · max V(G) 0",
+          "content": "2 файлів · 27 SLOC · max V(G) 1",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -1052,7 +1052,7 @@
           "x": 1203,
           "y": 724,
           "fill": "#1B1F24",
-          "content": "найризикованіший: commitlint.config.mjs (0.31)",
+          "content": "найризикованіший: queue.module.ts (0.51)",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -1062,8 +1062,8 @@
           "id": "f518fc",
           "x": 1203,
           "y": 750,
-          "fill": "#57606A",
-          "content": "дії: немає",
+          "fill": "#C9A400",
+          "content": "дії: дублювання",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"
@@ -1073,6 +1073,166 @@
           "id": "1b6acd",
           "x": 1203,
           "y": 776,
+          "fill": "#57606A",
+          "content": "з тестами: 0/2 · комітів за рік: 4",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "c9a5bb",
+          "x": 60,
+          "y": 870,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#2E7D32"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "f7557e",
+          "x": 60,
+          "y": 870,
+          "fill": "#2E7D32",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "9b2e21",
+          "x": 78,
+          "y": 894,
+          "fill": "#1B1F24",
+          "content": "api/common",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "d04e4a",
+          "x": 78,
+          "y": 928,
+          "fill": "#57606A",
+          "content": "8 файлів · 94 SLOC · max V(G) 2",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "d285a5",
+          "x": 78,
+          "y": 954,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: consts.ts (0.49)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "3a849c",
+          "x": 78,
+          "y": 980,
+          "fill": "#57606A",
+          "content": "дії: немає",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "b8791a",
+          "x": 78,
+          "y": 1006,
+          "fill": "#57606A",
+          "content": "з тестами: 0/8 · комітів за рік: 14",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "0a0bcb",
+          "x": 435,
+          "y": 870,
+          "fill": "#FFFFFF",
+          "width": 355,
+          "height": 210,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 3,
+            "fill": "#2E7D32"
+          }
+        },
+        {
+          "type": "rectangle",
+          "id": "f59b55",
+          "x": 435,
+          "y": 870,
+          "fill": "#2E7D32",
+          "width": 355,
+          "height": 10,
+          "cornerRadius": 0
+        },
+        {
+          "type": "text",
+          "id": "cb63cf",
+          "x": 453,
+          "y": 894,
+          "fill": "#1B1F24",
+          "content": "commitlint.config.mjs",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "780f48",
+          "x": 453,
+          "y": 928,
+          "fill": "#57606A",
+          "content": "1 файлів · 3 SLOC · max V(G) 0",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "c88dde",
+          "x": 453,
+          "y": 954,
+          "fill": "#1B1F24",
+          "content": "найризикованіший: commitlint.config.mjs (0.32)",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "2693e6",
+          "x": 453,
+          "y": 980,
+          "fill": "#57606A",
+          "content": "дії: немає",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "241cc8",
+          "x": 453,
+          "y": 1006,
           "fill": "#57606A",
           "content": "з тестами: 0/1 · комітів за рік: 1",
           "fontFamily": "Inter",

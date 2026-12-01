@@ -56,7 +56,7 @@
           "x": 74,
           "y": 172,
           "fill": "#1B1F24",
-          "content": "Web (React 19)",
+          "content": "client · admin",
           "fontFamily": "Inter",
           "fontSize": 16,
           "fontWeight": "700"
@@ -67,7 +67,7 @@
           "x": 74,
           "y": 200,
           "fill": "#57606A",
-          "content": "SignIn, VerifyEmail,\nResetPassword, лоти",
+          "content": "React 19 + TanStack Query\n:5173 покупці · :5174 адмінка",
           "fontFamily": "Inter",
           "fontSize": 13,
           "fontWeight": "normal"

@@ -1,0 +1,1788 @@
+{
+  "version": "2.11",
+  "children": [
+    {
+      "type": "frame",
+      "id": "9301fb",
+      "x": 0,
+      "y": 0,
+      "name": "Moderation",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": "#16171D",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "3401b8",
+          "x": 0,
+          "y": 0,
+          "fill": "#16171D",
+          "width": 220,
+          "height": 900,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "9ec1b4",
+          "x": 22,
+          "y": 24,
+          "fill": "#F3F4F6",
+          "content": "Lot Platform · admin",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "438c92",
+          "x": 14,
+          "y": 62,
+          "fill": "#2A2140",
+          "width": 192,
+          "height": 40,
+          "cornerRadius": 6
+        },
+        {
+          "type": "text",
+          "id": "43f424",
+          "x": 24,
+          "y": 72,
+          "fill": "#C084FC",
+          "content": "Moderation",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "2a3a8a",
+          "x": 24,
+          "y": 118,
+          "fill": "#9CA3AF",
+          "content": "Categories",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "59d63b",
+          "x": 22,
+          "y": 800,
+          "fill": "#F3F4F6",
+          "content": "Vova",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "fd715f",
+          "x": 22,
+          "y": 824,
+          "fill": "#9CA3AF",
+          "content": "admin",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "016ad2",
+          "x": 22,
+          "y": 856,
+          "fill": "#9CA3AF",
+          "content": "Sign out",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "e5df78",
+          "x": 246,
+          "y": 28,
+          "fill": "#F3F4F6",
+          "content": "Lots",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "7dc1bf",
+          "x": 982,
+          "y": 26,
+          "fill": "#2A2140",
+          "width": 82,
+          "height": 34,
+          "cornerRadius": 17,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#6B4A8F"
+          }
+        },
+        {
+          "type": "text",
+          "id": "147d1c",
+          "x": 995,
+          "y": 34,
+          "fill": "#C084FC",
+          "content": "Pending",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "64fc14",
+          "x": 1072,
+          "y": 26,
+          "fill": "#16171D",
+          "width": 98,
+          "height": 34,
+          "cornerRadius": 17,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "da219c",
+          "x": 1085,
+          "y": 34,
+          "fill": "#9CA3AF",
+          "content": "Published",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "300063",
+          "x": 1178,
+          "y": 26,
+          "fill": "#16171D",
+          "width": 82,
+          "height": 34,
+          "cornerRadius": 17,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "1b41f2",
+          "x": 1191,
+          "y": 34,
+          "fill": "#9CA3AF",
+          "content": "Blocked",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "f3060a",
+          "x": 1268,
+          "y": 26,
+          "fill": "#16171D",
+          "width": 90,
+          "height": 34,
+          "cornerRadius": 17,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "51fa17",
+          "x": 1281,
+          "y": 34,
+          "fill": "#9CA3AF",
+          "content": "Rejected",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "64effc",
+          "x": 1366,
+          "y": 26,
+          "fill": "#16171D",
+          "width": 50,
+          "height": 34,
+          "cornerRadius": 17,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "31fc4e",
+          "x": 1379,
+          "y": 34,
+          "fill": "#9CA3AF",
+          "content": "All",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "c84575",
+          "x": 246,
+          "y": 80,
+          "fill": "#1F2028",
+          "width": 1170,
+          "height": 40,
+          "cornerRadius": 8,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "f20d68",
+          "x": 262,
+          "y": 92,
+          "fill": "#9CA3AF",
+          "content": "LOT",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "5716a2",
+          "x": 626,
+          "y": 92,
+          "fill": "#9CA3AF",
+          "content": "SELLER",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "299efe",
+          "x": 726,
+          "y": 92,
+          "fill": "#9CA3AF",
+          "content": "STATUS",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "2f73bf",
+          "x": 856,
+          "y": 92,
+          "fill": "#9CA3AF",
+          "content": "PRICE",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "6e3647",
+          "x": 1006,
+          "y": 92,
+          "fill": "#9CA3AF",
+          "content": "BIDS",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "dca28b",
+          "x": 1076,
+          "y": 92,
+          "fill": "#9CA3AF",
+          "content": "ENDS",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "82c909",
+          "x": 246,
+          "y": 120,
+          "fill": "#16171D",
+          "width": 1170,
+          "height": 60,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "4721c2",
+          "x": 262,
+          "y": 132,
+          "fill": "#F3F4F6",
+          "content": "iPhone 13 128GB, ідеальний стан",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "989bae",
+          "x": 262,
+          "y": 154,
+          "fill": "#9CA3AF",
+          "content": "Phones",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "3c4206",
+          "x": 626,
+          "y": 140,
+          "fill": "#9CA3AF",
+          "content": "Taras",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "2bb294",
+          "x": 726,
+          "y": 138,
+          "fill": "#16171D",
+          "width": 84,
+          "height": 24,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#D69E2E"
+          }
+        },
+        {
+          "type": "text",
+          "id": "3c136e",
+          "x": 738,
+          "y": 142,
+          "fill": "#D69E2E",
+          "content": "pending",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "31da3d",
+          "x": 856,
+          "y": 140,
+          "fill": "#9CA3AF",
+          "content": "12 000,00 грн",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "eb99dc",
+          "x": 1006,
+          "y": 140,
+          "fill": "#9CA3AF",
+          "content": "0",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "2a4e7a",
+          "x": 1076,
+          "y": 140,
+          "fill": "#9CA3AF",
+          "content": "09.12.26, 21:51",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "b4c689",
+          "x": 1243,
+          "y": 135,
+          "fill": "#2A2140",
+          "width": 79,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#6B4A8F"
+          }
+        },
+        {
+          "type": "text",
+          "id": "a379aa",
+          "x": 1257,
+          "y": 142,
+          "fill": "#C084FC",
+          "content": "approve",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "0cd7b5",
+          "x": 1332,
+          "y": 135,
+          "fill": "#16171D",
+          "width": 72,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#E05252"
+          }
+        },
+        {
+          "type": "text",
+          "id": "1ef029",
+          "x": 1346,
+          "y": 142,
+          "fill": "#E05252",
+          "content": "reject",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "740993",
+          "x": 246,
+          "y": 180,
+          "fill": "#16171D",
+          "width": 1170,
+          "height": 60,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "28867e",
+          "x": 262,
+          "y": 192,
+          "fill": "#F3F4F6",
+          "content": "Кобзар, видання 1964 р.",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "f1a3ef",
+          "x": 262,
+          "y": 214,
+          "fill": "#9CA3AF",
+          "content": "Books",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "1848d8",
+          "x": 626,
+          "y": 200,
+          "fill": "#9CA3AF",
+          "content": "Ihor",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "38548d",
+          "x": 726,
+          "y": 198,
+          "fill": "#16171D",
+          "width": 84,
+          "height": 24,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#D69E2E"
+          }
+        },
+        {
+          "type": "text",
+          "id": "54ecb6",
+          "x": 738,
+          "y": 202,
+          "fill": "#D69E2E",
+          "content": "pending",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "95317f",
+          "x": 856,
+          "y": 200,
+          "fill": "#9CA3AF",
+          "content": "800,00 грн",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "263373",
+          "x": 1006,
+          "y": 200,
+          "fill": "#9CA3AF",
+          "content": "0",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "ed8aaf",
+          "x": 1076,
+          "y": 200,
+          "fill": "#9CA3AF",
+          "content": "06.12.26, 21:51",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "2da208",
+          "x": 1243,
+          "y": 195,
+          "fill": "#2A2140",
+          "width": 79,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#6B4A8F"
+          }
+        },
+        {
+          "type": "text",
+          "id": "f0aa78",
+          "x": 1257,
+          "y": 202,
+          "fill": "#C084FC",
+          "content": "approve",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "ae4ba7",
+          "x": 1332,
+          "y": 195,
+          "fill": "#16171D",
+          "width": 72,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#E05252"
+          }
+        },
+        {
+          "type": "text",
+          "id": "c06931",
+          "x": 1346,
+          "y": 202,
+          "fill": "#E05252",
+          "content": "reject",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "f58d5c",
+          "x": 246,
+          "y": 240,
+          "fill": "#16171D",
+          "width": 1170,
+          "height": 60,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "b3d0ad",
+          "x": 262,
+          "y": 252,
+          "fill": "#F3F4F6",
+          "content": "Програвач Електроніка Б1-01",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "f6ff3d",
+          "x": 262,
+          "y": 274,
+          "fill": "#9CA3AF",
+          "content": "Electronics",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "93870c",
+          "x": 626,
+          "y": 260,
+          "fill": "#9CA3AF",
+          "content": "Marta",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "d2dbbc",
+          "x": 726,
+          "y": 258,
+          "fill": "#16171D",
+          "width": 84,
+          "height": 24,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#D69E2E"
+          }
+        },
+        {
+          "type": "text",
+          "id": "4ed7e7",
+          "x": 738,
+          "y": 262,
+          "fill": "#D69E2E",
+          "content": "pending",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "115248",
+          "x": 856,
+          "y": 260,
+          "fill": "#9CA3AF",
+          "content": "2 400,00 грн",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "cae3f5",
+          "x": 1006,
+          "y": 260,
+          "fill": "#9CA3AF",
+          "content": "0",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "a00810",
+          "x": 1076,
+          "y": 260,
+          "fill": "#9CA3AF",
+          "content": "11.12.26, 10:00",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "88f992",
+          "x": 1243,
+          "y": 255,
+          "fill": "#2A2140",
+          "width": 79,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#6B4A8F"
+          }
+        },
+        {
+          "type": "text",
+          "id": "e9175e",
+          "x": 1257,
+          "y": 262,
+          "fill": "#C084FC",
+          "content": "approve",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "d654ce",
+          "x": 1332,
+          "y": 255,
+          "fill": "#16171D",
+          "width": 72,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#E05252"
+          }
+        },
+        {
+          "type": "text",
+          "id": "61315f",
+          "x": 1346,
+          "y": 262,
+          "fill": "#E05252",
+          "content": "reject",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "841e49",
+          "x": 246,
+          "y": 300,
+          "fill": "#16171D",
+          "width": 1170,
+          "height": 60,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "93cdaf",
+          "x": 262,
+          "y": 312,
+          "fill": "#F3F4F6",
+          "content": "Підозріло дешевий PS5",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "3e4214",
+          "x": 262,
+          "y": 334,
+          "fill": "#9CA3AF",
+          "content": "Electronics",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "6c2d87",
+          "x": 626,
+          "y": 320,
+          "fill": "#9CA3AF",
+          "content": "Ihor",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "b05ad7",
+          "x": 726,
+          "y": 318,
+          "fill": "#16171D",
+          "width": 84,
+          "height": 24,
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#E05252"
+          }
+        },
+        {
+          "type": "text",
+          "id": "76f22d",
+          "x": 738,
+          "y": 322,
+          "fill": "#E05252",
+          "content": "blocked",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "9d7202",
+          "x": 856,
+          "y": 320,
+          "fill": "#9CA3AF",
+          "content": "2 000,00 грн",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "4104b0",
+          "x": 1006,
+          "y": 320,
+          "fill": "#9CA3AF",
+          "content": "0",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "569c29",
+          "x": 1076,
+          "y": 320,
+          "fill": "#9CA3AF",
+          "content": "05.12.26, 21:51",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "019641",
+          "x": 1325,
+          "y": 315,
+          "fill": "#2A2140",
+          "width": 79,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#6B4A8F"
+          }
+        },
+        {
+          "type": "text",
+          "id": "beb75c",
+          "x": 1339,
+          "y": 322,
+          "fill": "#C084FC",
+          "content": "unblock",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "65a2a6",
+          "x": 246,
+          "y": 400,
+          "fill": "#9CA3AF",
+          "content": "GET /lots/moderation?status=pending · useLotAction() invalidates ['admin','lots'] after every action",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "043457",
+      "x": 1500,
+      "y": 0,
+      "name": "Categories",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": "#16171D",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "a928e4",
+          "x": 0,
+          "y": 0,
+          "fill": "#16171D",
+          "width": 220,
+          "height": 900,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "358fa7",
+          "x": 22,
+          "y": 24,
+          "fill": "#F3F4F6",
+          "content": "Lot Platform · admin",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "453a0f",
+          "x": 24,
+          "y": 72,
+          "fill": "#9CA3AF",
+          "content": "Moderation",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "7416ee",
+          "x": 14,
+          "y": 108,
+          "fill": "#2A2140",
+          "width": 192,
+          "height": 40,
+          "cornerRadius": 6
+        },
+        {
+          "type": "text",
+          "id": "600990",
+          "x": 24,
+          "y": 118,
+          "fill": "#C084FC",
+          "content": "Categories",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "f3a38f",
+          "x": 22,
+          "y": 800,
+          "fill": "#F3F4F6",
+          "content": "Vova",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "a189af",
+          "x": 22,
+          "y": 824,
+          "fill": "#9CA3AF",
+          "content": "admin",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "b97f10",
+          "x": 22,
+          "y": 856,
+          "fill": "#9CA3AF",
+          "content": "Sign out",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "5abeb3",
+          "x": 246,
+          "y": 28,
+          "fill": "#F3F4F6",
+          "content": "Categories",
+          "fontFamily": "Inter",
+          "fontSize": 24,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "136bad",
+          "x": 246,
+          "y": 76,
+          "fill": "#9CA3AF",
+          "content": "Name",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "0643bb",
+          "x": 246,
+          "y": 96,
+          "fill": "#16171D",
+          "width": 214,
+          "height": 42,
+          "cornerRadius": 8,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "12dcbe",
+          "x": 258,
+          "y": 108,
+          "fill": "#F3F4F6",
+          "content": "Board Games",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "3ee513",
+          "x": 472,
+          "y": 76,
+          "fill": "#9CA3AF",
+          "content": "Slug",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "2c43e0",
+          "x": 472,
+          "y": 96,
+          "fill": "#16171D",
+          "width": 214,
+          "height": 42,
+          "cornerRadius": 8,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "f518fc",
+          "x": 484,
+          "y": 108,
+          "fill": "#9CA3AF",
+          "content": "board-games",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "1b6acd",
+          "x": 698,
+          "y": 76,
+          "fill": "#9CA3AF",
+          "content": "Parent",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "c9a5bb",
+          "x": 698,
+          "y": 96,
+          "fill": "#16171D",
+          "width": 120,
+          "height": 42,
+          "cornerRadius": 8,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "dfd081",
+          "x": 710,
+          "y": 108,
+          "fill": "#F3F4F6",
+          "content": "–",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "caf634",
+          "x": 830,
+          "y": 96,
+          "fill": "#2A2140",
+          "width": 120,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#6B4A8F"
+          }
+        },
+        {
+          "type": "text",
+          "id": "d04e4a",
+          "x": 844,
+          "y": 103,
+          "fill": "#C084FC",
+          "content": "Add category",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "8f1ffa",
+          "x": 246,
+          "y": 160,
+          "fill": "#1F2028",
+          "width": 1170,
+          "height": 40,
+          "cornerRadius": 8,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "3a849c",
+          "x": 262,
+          "y": 172,
+          "fill": "#9CA3AF",
+          "content": "NAME",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "b8791a",
+          "x": 466,
+          "y": 172,
+          "fill": "#9CA3AF",
+          "content": "SLUG",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "7187b5",
+          "x": 766,
+          "y": 172,
+          "fill": "#9CA3AF",
+          "content": "PARENT",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "f59b55",
+          "x": 246,
+          "y": 200,
+          "fill": "#16171D",
+          "width": 1170,
+          "height": 50,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "cb63cf",
+          "x": 262,
+          "y": 215,
+          "fill": "#F3F4F6",
+          "content": "Electronics",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "dbfd7a",
+          "x": 462,
+          "y": 210,
+          "fill": "#1F2028",
+          "width": 115,
+          "height": 30,
+          "cornerRadius": 4
+        },
+        {
+          "type": "text",
+          "id": "c88dde",
+          "x": 470,
+          "y": 215,
+          "fill": "#F3F4F6",
+          "content": "electronics",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "2693e6",
+          "x": 766,
+          "y": 215,
+          "fill": "#9CA3AF",
+          "content": "–",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "06bcd7",
+          "x": 1340,
+          "y": 210,
+          "fill": "#16171D",
+          "width": 64,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#E05252"
+          }
+        },
+        {
+          "type": "text",
+          "id": "a17d96",
+          "x": 1354,
+          "y": 217,
+          "fill": "#E05252",
+          "content": "delete",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "97cd6e",
+          "x": 246,
+          "y": 250,
+          "fill": "#16171D",
+          "width": 1170,
+          "height": 50,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "7b55c2",
+          "x": 262,
+          "y": 265,
+          "fill": "#F3F4F6",
+          "content": "Collectibles",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "7a0f05",
+          "x": 462,
+          "y": 260,
+          "fill": "#1F2028",
+          "width": 124,
+          "height": 30,
+          "cornerRadius": 4
+        },
+        {
+          "type": "text",
+          "id": "62509a",
+          "x": 470,
+          "y": 265,
+          "fill": "#F3F4F6",
+          "content": "collectibles",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "02aea0",
+          "x": 766,
+          "y": 265,
+          "fill": "#9CA3AF",
+          "content": "–",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "25918b",
+          "x": 1340,
+          "y": 260,
+          "fill": "#16171D",
+          "width": 64,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#E05252"
+          }
+        },
+        {
+          "type": "text",
+          "id": "c8740e",
+          "x": 1354,
+          "y": 267,
+          "fill": "#E05252",
+          "content": "delete",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "a5cddb",
+          "x": 246,
+          "y": 300,
+          "fill": "#16171D",
+          "width": 1170,
+          "height": 50,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "38852f",
+          "x": 262,
+          "y": 315,
+          "fill": "#F3F4F6",
+          "content": "Books",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "2339a0",
+          "x": 462,
+          "y": 310,
+          "fill": "#1F2028",
+          "width": 61,
+          "height": 30,
+          "cornerRadius": 4
+        },
+        {
+          "type": "text",
+          "id": "00e306",
+          "x": 470,
+          "y": 315,
+          "fill": "#F3F4F6",
+          "content": "books",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "4f36a9",
+          "x": 766,
+          "y": 315,
+          "fill": "#9CA3AF",
+          "content": "–",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "82b494",
+          "x": 1340,
+          "y": 310,
+          "fill": "#16171D",
+          "width": 64,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#E05252"
+          }
+        },
+        {
+          "type": "text",
+          "id": "fa0669",
+          "x": 1354,
+          "y": 317,
+          "fill": "#E05252",
+          "content": "delete",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "05262f",
+          "x": 246,
+          "y": 350,
+          "fill": "#16171D",
+          "width": 1170,
+          "height": 50,
+          "cornerRadius": 0,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "a3fd07",
+          "x": 262,
+          "y": 365,
+          "fill": "#F3F4F6",
+          "content": "Phones",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "700"
+        },
+        {
+          "type": "rectangle",
+          "id": "f00248",
+          "x": 462,
+          "y": 360,
+          "fill": "#1F2028",
+          "width": 70,
+          "height": 30,
+          "cornerRadius": 4
+        },
+        {
+          "type": "text",
+          "id": "c2e078",
+          "x": 470,
+          "y": 365,
+          "fill": "#F3F4F6",
+          "content": "phones",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "efd64e",
+          "x": 766,
+          "y": 365,
+          "fill": "#9CA3AF",
+          "content": "Electronics",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "36a620",
+          "x": 1340,
+          "y": 360,
+          "fill": "#16171D",
+          "width": 64,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#E05252"
+          }
+        },
+        {
+          "type": "text",
+          "id": "0de6f5",
+          "x": 1354,
+          "y": 367,
+          "fill": "#E05252",
+          "content": "delete",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "1e4ba7",
+      "x": 3000,
+      "y": 0,
+      "name": "Sign in",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": "#16171D",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "08db31",
+          "x": 590,
+          "y": 280,
+          "fill": "#F3F4F6",
+          "content": "Lot Platform · admin",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "899815",
+          "x": 560,
+          "y": 340,
+          "fill": "#9CA3AF",
+          "content": "Email",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "264734",
+          "x": 560,
+          "y": 360,
+          "fill": "#16171D",
+          "width": 320,
+          "height": 42,
+          "cornerRadius": 8,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "672817",
+          "x": 572,
+          "y": 372,
+          "fill": "#F3F4F6",
+          "content": "vova@example.com",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "55f917",
+          "x": 560,
+          "y": 420,
+          "fill": "#9CA3AF",
+          "content": "Password",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "ef6491",
+          "x": 560,
+          "y": 440,
+          "fill": "#16171D",
+          "width": 320,
+          "height": 42,
+          "cornerRadius": 8,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "ffe23f",
+          "x": 572,
+          "y": 452,
+          "fill": "#F3F4F6",
+          "content": "••••••••••••",
+          "fontFamily": "Inter",
+          "fontSize": 15,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "e2d34e",
+          "x": 560,
+          "y": 504,
+          "fill": "#2A2140",
+          "width": 320,
+          "height": 34,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#6B4A8F"
+          }
+        },
+        {
+          "type": "text",
+          "id": "4a5725",
+          "x": 690,
+          "y": 512,
+          "fill": "#C084FC",
+          "content": "Sign in",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "e9c482",
+      "x": 4500,
+      "y": 0,
+      "name": "No access",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": "#16171D",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "b1e5f2",
+          "x": 620,
+          "y": 330,
+          "fill": "#F3F4F6",
+          "content": "No access",
+          "fontFamily": "Inter",
+          "fontSize": 28,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "b4a2d0",
+          "x": 560,
+          "y": 380,
+          "fill": "#9CA3AF",
+          "content": "Your account is not an administrator.",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "58a420",
+          "x": 620,
+          "y": 420,
+          "fill": "#16171D",
+          "width": 180,
+          "height": 30,
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2E303A"
+          }
+        },
+        {
+          "type": "text",
+          "id": "e89ca8",
+          "x": 634,
+          "y": 427,
+          "fill": "#F3F4F6",
+          "content": "Use another account",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "d60a12",
+          "x": 470,
+          "y": 500,
+          "fill": "#D69E2E",
+          "content": "Moderators land here today – see openspec change allow-moderators-to-moderate",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        }
+      ]
+    }
+  ]
+}

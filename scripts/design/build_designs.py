@@ -1,4 +1,4 @@
-"""Builds docs/design/{architecture,screens,quality-map}.pen and PNG exports.
+"""Builds docs/design/{architecture,screens,client,admin,quality-map}.pen and PNG exports.
 
 The quality map is rebuilt from .quality/report.json after every codeqa run:
     python scripts/design/build_designs.py --only quality-map
@@ -10,6 +10,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from app_designs import admin, client
 from pen import COLORS, Doc, render
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,7 +24,7 @@ def architecture() -> Doc:
     f = doc.frame("Modules and queues", 0, 0, 1600, 900)
     f.text(60, 40, "Lot-Platform: модулі, події та черги", 30, "700")
     f.text(60, 84, "NestJS 12 (Fastify) · Drizzle + PostgreSQL · BullMQ + Redis · React 19", 16, "normal", COLORS["muted"])
-    f.box(60, 160, 260, 110, "Web (React 19)", "SignIn, VerifyEmail,\nResetPassword, лоти")
+    f.box(60, 160, 260, 110, "client · admin", "React 19 + TanStack Query\n:5173 покупці · :5174 адмінка")
     f.box(60, 330, 260, 110, "@app/contracts", "Zod-схеми, LOT_STATUS,\nROLE, DTO", COLORS["card"], COLORS["primary"])
     modules = [("auth", "пароль, magic link, OIDC,\nMFA, сесії, JWT"), ("user", "профіль /me,\nподії користувача"), ("lots", "CRUD, модерація,\nставки, State pattern"),
                ("categories", "категорії\nй атрибути"), ("queue", "BullMQ, Bull Board"), ("mail", "шаблони листів")]
@@ -231,10 +232,10 @@ def quality_map(report: dict) -> Doc:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--only", choices=["architecture", "screens", "quality-map"])
+    parser.add_argument("--only", choices=["architecture", "screens", "client", "admin", "quality-map"])
     parser.add_argument("--report", default=str(ROOT / ".quality" / "report.json"))
     args = parser.parse_args()
-    builders = {"architecture": architecture, "screens": screens}
+    builders = {"architecture": architecture, "screens": screens, "client": client, "admin": admin}
     for name, build in builders.items():
         if args.only in (None, name):
             render(build().save(DESIGN / f"{name}.pen"), DESIGN / "export")
