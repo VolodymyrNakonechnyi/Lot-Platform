@@ -25,6 +25,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { QueueModule } from './queue/queue.module';
 import { LotsModule } from './lots/lots.module';
 import { CategoriesModule } from './categories/categories.module';
+import { StorageModule } from './storage/storage.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import config from './config/config';
 import type { AppConfig } from './config/types';
@@ -163,6 +164,7 @@ import { KeyvCacheableMemory } from 'cacheable';
     QueueModule,
     LotsModule,
     CategoriesModule,
+    StorageModule,
   ],
   controllers: [AppController],
   providers: [

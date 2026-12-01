@@ -3,6 +3,8 @@ import { z } from 'zod';
 import {
   categoriesSchema,
   lotDetailsSchema,
+  lotImageUploadResponseSchema,
+  lotImageUploadSchema,
   lotSummariesSchema,
   publicUserSchema,
   type LotDetails,
@@ -82,4 +84,32 @@ export function usePlaceBid(id: string) {
       void client.invalidateQueries({ queryKey: keys.allCatalog });
     },
   });
+}
+
+export async function uploadLotImage(file: File): Promise<string> {
+  const body = lotImageUploadSchema.parse({
+    contentType: file.type,
+    size: file.size,
+  });
+  const ticket = await request(
+    '/uploads/lot-images',
+    lotImageUploadResponseSchema,
+    { method: 'POST', body: JSON.stringify(body) },
+  );
+  const response = await fetch(ticket.uploadUrl, {
+    method: ticket.method,
+    headers: ticket.headers,
+    body: file,
+  });
+  if (!response.ok) {
+    throw new ApiError(
+      response.status,
+      `Image upload failed (${response.status})`,
+    );
+  }
+  return ticket.publicUrl;
+}
+
+export function useUploadLotImage() {
+  return useMutation({ mutationFn: uploadLotImage });
 }
