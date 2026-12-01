@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ROLE } from '@app/contracts';
+import { ROLE, canModerate } from '@app/contracts';
 import { ApiError } from './api';
 import { CategoriesPage } from './CategoriesPage';
 import { LotsPage } from './LotsPage';
@@ -9,9 +9,9 @@ import './Admin.css';
 
 type Section = 'lots' | 'categories';
 
-const SECTIONS: { id: Section; label: string }[] = [
+const SECTIONS: { id: Section; label: string; adminOnly?: boolean }[] = [
   { id: 'lots', label: 'Moderation' },
-  { id: 'categories', label: 'Categories' },
+  { id: 'categories', label: 'Categories', adminOnly: true },
 ];
 
 function Gate({ title, children }: { title: string; children: string }) {
@@ -47,16 +47,22 @@ export default function AdminApp() {
       </div>
     );
   }
-  if (me.data.role !== ROLE.ADMIN) {
-    return <Gate title="No access">Your account is not an administrator.</Gate>;
+  if (!canModerate(me.data.role)) {
+    return (
+      <Gate title="No access">
+        Your account is not a moderator or administrator.
+      </Gate>
+    );
   }
+  const isAdmin = me.data.role === ROLE.ADMIN;
+  const sections = SECTIONS.filter((item) => isAdmin || !item.adminOnly);
 
   return (
     <div className="admin">
       <aside className="admin-side">
         <div className="admin-brand">Lot Platform · admin</div>
         <nav>
-          {SECTIONS.map((item) => (
+          {sections.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -81,7 +87,11 @@ export default function AdminApp() {
         </div>
       </aside>
       <main className="admin-main">
-        {section === 'lots' ? <LotsPage /> : <CategoriesPage />}
+        {section === 'categories' && isAdmin ? (
+          <CategoriesPage />
+        ) : (
+          <LotsPage />
+        )}
       </main>
     </div>
   );
