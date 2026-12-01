@@ -18,8 +18,8 @@ description: How Lot-Platform uses OpenSpec together with the quality team – w
 
 1. `/opsx-propose` or `/spec-from-finding` – proposal, design, tasks, deltas; `openspec validate <change> --strict`.
 2. `/opsx-apply <change>` – one task = one Conventional Commit; tick tasks in `tasks.md`.
-3. `/spec-verify <change>` – each scenario has code and a test.
-4. `/quality-gate` – verdict must not be `block`.
+3. `pnpm review <change> --base <branch>` (tool `quality_review`) – evidence: scenario coverage, tasks, checks, tests with regressions vs base, codeqa delta, rule hits.
+4. `/quality-change <change> <branch>` – agent review on top of the evidence; verdict must not be `block`. Report: `docs/quality/reviews/<change>/REVIEW.md`.
 5. `/opsx-archive <change>` – deltas merge into `openspec/specs`.
 
 ## Rules of thumb

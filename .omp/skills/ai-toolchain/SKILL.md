@@ -51,5 +51,6 @@ pnpm ai:rules     # omp ttsr scan apps packages
 | `post/format.ts`       | tool_result (edit, write) | prettier on the edited files                                                                                                                                                                     |
 | `project_status`       | tool                      | branch, uncommitted files, codeqa grade, AI setup consistency, open OpenSpec changes                                                                                                             |
 | `codeqa_analyze`       | tool                      | runs codeqa (`scripts/quality/analyze.sh`), returns grade, riskiest files, security findings, untested modules                                                                                   |
+| `quality_review`       | tool                      | runs `pnpm review <change> --base <branch>`, returns the evidence verdict, blockers and actions                                                                                                  |
 
 Test the hook policy without omp: import `checkPath` / `checkBash` from `.omp/hooks/policy.ts` with `node` (type stripping) and assert the verdicts.

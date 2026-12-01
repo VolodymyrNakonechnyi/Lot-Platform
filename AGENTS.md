@@ -65,6 +65,16 @@ Agents propose; a human merges. No agent pushes to `main`.
 
 Behaviour is specified in `openspec/specs/<capability>/spec.md`; changes go through `openspec/changes/<name>/` (proposal, design, tasks, spec deltas) with `/opsx-propose`, `/opsx-apply`, `/opsx-archive`. See the `spec-driven-flow` skill.
 
+## Reviewing a change
+
+Every OpenSpec change ends with a quality review that ties everything together:
+
+```bash
+pnpm review <change> --base <branch>   # evidence: scenarios ↔ tests, tasks, typecheck, lint, tests vs base, codeqa delta, rule hits
+```
+
+then `/quality-change <change> <branch>` – `quality-lead` adds `code-reviewer`, `security-auditor` and `spec-steward` findings and the final verdict to `docs/quality/reviews/<change>/REVIEW.md`. Rules: the `quality-gate` skill. Test names quote scenario titles so coverage is checked automatically.
+
 ## Slash commands
 
 `ai-*` (lint, catalog, skill-new, skill-harvest, skill-eval, rule-new, agent-new, doctor, pack), `quality-*` (analyze, gate, review, tests-gap, security), `spec-*` (status, from-finding, backfill, verify), `design-*` (build, screen, sync-ui, screenshot), `dev-*` (up, seed-demo, endpoint, migration, commit), `opsx-*` (OpenSpec). After changing anything in `.omp/` run `pnpm ai:fix`; `pnpm ai:check` runs in pre-commit. Full list: `docs/ai/CATALOG.md`; authoring rules: the `ai-toolchain` skill.

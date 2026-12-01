@@ -13,6 +13,6 @@ This repository is set up for oh-my-pi first; Claude Code reads the same sources
 - hooks: `.claude/settings.json` runs `scripts/ai/claude-hook.mjs`, which applies `.omp/hooks/policy.ts`
 - MCP: `.mcp.json` generated from `.omp/mcp.json`
 
-oh-my-pi custom tools have shell equivalents here: `project_status` → `node scripts/ai/status.mjs`, `codeqa_analyze` → `pnpm quality` (report in `.quality/report.md`).
+oh-my-pi custom tools have shell equivalents here: `project_status` → `node scripts/ai/status.mjs`, `codeqa_analyze` → `pnpm quality` (report in `.quality/report.md`), `quality_review` → `pnpm review <change> --base <branch>` (report in `docs/quality/reviews/<change>/REVIEW.md`).
 
 Change only `.omp/`, then run `pnpm ai:fix`.

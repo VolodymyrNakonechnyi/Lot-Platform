@@ -1,38 +1,48 @@
 ---
 name: quality-gate
-description: Decision rules for Lot-Platform branches – when the quality team says pass, pass-with-actions or block, and how to order the backlog. Load when deciding whether a branch is ready to merge or what the team should do first.
+description: Decision rules for Lot-Platform branches and OpenSpec changes – when the quality team says pass, pass-with-actions or block, which rules `pnpm review` applies automatically and which the agents add, and how to order the backlog. Load when reviewing a change, deciding whether a branch is ready to merge, or what the team should do first.
 ---
 
 # Quality gate
 
-## Block
+A change is judged in two layers. `pnpm review <change> --base <branch>` (tool `quality_review`) applies the **evidence rules** and writes `docs/quality/reviews/<change>/REVIEW.md` and `evidence.json`. The agent team then adds **judgement rules**; it may tighten the verdict on its own, but may loosen it only with a written reason in the report.
 
-Any of:
+## Evidence rules (automatic, `scripts/review/review.mjs`)
 
-1. a confirmed `critical` or `high` security finding (codeqa `critical` level or `security-auditor` with an exploit);
-2. a violated invariant from `lot-domain` with a failing regression test;
-3. `pnpm typecheck` or existing tests fail;
-4. a change in `apps/api/src/db/schema.ts` without a migration;
-5. the quality grade dropped by a letter compared with `main`.
+Block if any:
 
-## Pass with actions
+1. `pnpm typecheck` or `pnpm lint` fails;
+2. `openspec validate <change> --strict` fails;
+3. a test suite touched by the change fails **and** passed on the merge-base (regression) or did not exist there (new failing suite) – a suite that fails on the base too is an action, not a blocker;
+4. a scenario of the change has a failing test;
+5. codeqa (`scripts/quality/compare.sh`) shows the grade dropped by a letter, or a new `high`/`critical` security finding in a changed file.
 
-No blocker, but at least one of:
+Pass with actions if no blocker but any:
 
-- a touched file is `high` risk and has no spec (`tests` action);
-- a touched function has cyclomatic complexity > 20 (`refactor` action);
-- `code-reviewer` left `major` comments.
+- a scenario of the change has no test whose name quotes it;
+- an unchecked task in `tasks.md`;
+- a changed file is `high`/`critical` risk and no test references it;
+- a new codeqa finding in a changed file (complexity, long function, duplication, lint, security);
+- a project stream rule (`.omp/rules`) matches a changed file;
+- the quality index fell by more than 1 point.
 
-## Pass
+## Judgement rules (agents)
 
-Otherwise.
+Block if any:
+
+- `security-auditor` shows a concrete exploit (who, which request, what they gain) in the changed code;
+- a `lot-domain` invariant is violated and a regression test demonstrates it;
+- `code-reviewer` leaves a `blocker` comment with file:line;
+- a change in `apps/api/src/db/schema.ts` comes without a generated migration.
+
+Pass with actions if `code-reviewer` leaves `major` comments or `spec-steward` finds spec drift (code does something no requirement describes).
 
 ## Backlog order
 
-1. security and broken invariants (owner `security-auditor` / `test-engineer`);
-2. `high`-risk files without tests;
-3. hot spots (`review`): high churn and many authors;
-4. refactoring of complex functions;
-5. duplication and lint.
+1. blockers – security, broken invariants, regressions;
+2. uncovered scenarios of the change (owner `test-engineer`; test name = scenario title);
+3. `high`-risk changed files without tests;
+4. new findings in changed files (refactor, long functions, duplication);
+5. pre-existing failures and project-wide debt – recorded, not blocking.
 
-Inside a group, follow codeqa risk. Each item needs owner, files, action and evidence.
+Each item needs owner, files, action and evidence.
