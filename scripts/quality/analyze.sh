@@ -14,4 +14,8 @@ else
   echo "codeqa not found: install it (pip install -e <codeqa checkout>) or set CODEQA_HOME" >&2
   exit 2
 fi
-"${CODEQA[@]}" analyze "$ROOT" --out "$OUT" --top 20 "$@"
+CONFIG=()
+if [ -f "$ROOT/codeqa.yaml" ]; then
+  CONFIG=(--config "$ROOT/codeqa.yaml")
+fi
+"${CODEQA[@]}" analyze "$ROOT" --out "$OUT" --top 20 "${CONFIG[@]}" "$@"
