@@ -32,7 +32,8 @@
     "design:build": "python3 scripts/design/build_designs.py",
     "quality": "scripts/quality/analyze.sh",
     "ai:claude": "node scripts/ai/ai.mjs claude",
-    "ai:status": "node scripts/ai/status.mjs"
+    "ai:status": "node scripts/ai/status.mjs",
+    "review": "node scripts/review/review.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
