@@ -27,6 +27,7 @@ repository:
     - 'public'
     - 'drizzle'
     - 'scripts'
+    - 'tools'
     - '.omp'
     - '.claude'
     - 'openspec'
