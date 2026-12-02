@@ -21,7 +21,7 @@
 
 ### Requirement: Moderation actions
 
-Administrators and moderators SHALL approve or reject `pending` lots, block `published` lots and unblock `blocked` lots through `POST /lots/:id/{approve|reject|block|unblock}`; each action follows the lot-lifecycle transitions.
+Administrators and moderators SHALL approve or reject `pending` lots, block `published` lots and unblock `blocked` lots through `POST /lots/:id/{approve|reject|block|unblock}`; each action follows the lot-lifecycle transitions. The API SHALL pass the acting user to the action and refuse it with 403 when that user is the seller of the lot.
 
 #### Scenario: Approve a pending lot
 
@@ -32,3 +32,8 @@ Administrators and moderators SHALL approve or reject `pending` lots, block `pub
 
 - **WHEN** a moderator approves a `pending` lot
 - **THEN** the lot becomes `published` and appears in the public catalog
+
+#### Scenario: Moderator cannot moderate own lot
+
+- **WHEN** a moderator who is the seller of a `pending` lot approves or rejects it
+- **THEN** the API responds 403 and the lot stays `pending`
