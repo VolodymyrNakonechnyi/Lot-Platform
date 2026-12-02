@@ -216,32 +216,20 @@ export class LotsService implements LotStatusStore {
     return await this.getLotById(id);
   }
 
-  async approveLot(id: string): Promise<LotDetailsRow> {
-    const lot = await LotContext.load(id, this);
-    await lot.approve();
-
-    return await this.getLotById(id);
+  async approveLot(id: string, actor: PublicUser): Promise<LotDetailsRow> {
+    return await this.moderate(id, actor, (lot) => lot.approve());
   }
 
-  async rejectLot(id: string): Promise<LotDetailsRow> {
-    const lot = await LotContext.load(id, this);
-    await lot.reject();
-
-    return await this.getLotById(id);
+  async rejectLot(id: string, actor: PublicUser): Promise<LotDetailsRow> {
+    return await this.moderate(id, actor, (lot) => lot.reject());
   }
 
-  async blockLot(id: string): Promise<LotDetailsRow> {
-    const lot = await LotContext.load(id, this);
-    await lot.block();
-
-    return await this.getLotById(id);
+  async blockLot(id: string, actor: PublicUser): Promise<LotDetailsRow> {
+    return await this.moderate(id, actor, (lot) => lot.block());
   }
 
-  async unblockLot(id: string): Promise<LotDetailsRow> {
-    const lot = await LotContext.load(id, this);
-    await lot.unblock();
-
-    return await this.getLotById(id);
+  async unblockLot(id: string, actor: PublicUser): Promise<LotDetailsRow> {
+    return await this.moderate(id, actor, (lot) => lot.unblock());
   }
 
   async placeBid(
@@ -266,6 +254,19 @@ export class LotsService implements LotStatusStore {
     }
 
     return lot.status;
+  }
+
+  async sellerOf(id: LotId): Promise<string> {
+    const lot = await this.db.query.lots.findFirst({
+      columns: { sellerId: true },
+      where: eq(lots.id, id),
+    });
+
+    if (!lot) {
+      throw new NotFoundException('Lot not found');
+    }
+
+    return lot.sellerId;
   }
 
   async changeStatus(id: LotId, from: LotStatus, to: LotStatus): Promise<void> {
@@ -354,6 +355,21 @@ export class LotsService implements LotStatusStore {
       LotOutbidEvent.eventName,
       new LotOutbidEvent(notification),
     );
+  }
+
+  private async moderate(
+    id: string,
+    actor: PublicUser,
+    transition: (lot: LotContext) => Promise<void>,
+  ): Promise<LotDetailsRow> {
+    if ((await this.sellerOf(id)) === actor.id) {
+      throw new ForbiddenException('Moderators cannot moderate their own lots');
+    }
+
+    const lot = await LotContext.load(id, this);
+    await transition(lot);
+
+    return await this.getLotById(id);
   }
 
   private async assertSellerOrAdmin(

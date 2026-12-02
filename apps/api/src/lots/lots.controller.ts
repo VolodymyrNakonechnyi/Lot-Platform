@@ -130,8 +130,9 @@ export class LotsController {
   @ZodSerializerDto(LotDetailsDto)
   async approveLot(
     @Param({ schema: lotIdParamSchema }) { id }: LotIdParamDto,
+    @CurrentUser() user: PublicUser,
   ): Promise<LotDetailsRow> {
-    return await this.lotsService.approveLot(id);
+    return await this.lotsService.approveLot(id, user);
   }
 
   @Post(':id/reject')
@@ -141,8 +142,9 @@ export class LotsController {
   @ZodSerializerDto(LotDetailsDto)
   async rejectLot(
     @Param({ schema: lotIdParamSchema }) { id }: LotIdParamDto,
+    @CurrentUser() user: PublicUser,
   ): Promise<LotDetailsRow> {
-    return await this.lotsService.rejectLot(id);
+    return await this.lotsService.rejectLot(id, user);
   }
 
   @Post(':id/block')
@@ -152,8 +154,9 @@ export class LotsController {
   @ZodSerializerDto(LotDetailsDto)
   async blockLot(
     @Param({ schema: lotIdParamSchema }) { id }: LotIdParamDto,
+    @CurrentUser() user: PublicUser,
   ): Promise<LotDetailsRow> {
-    return await this.lotsService.blockLot(id);
+    return await this.lotsService.blockLot(id, user);
   }
 
   @Post(':id/unblock')
@@ -163,8 +166,9 @@ export class LotsController {
   @ZodSerializerDto(LotDetailsDto)
   async unblockLot(
     @Param({ schema: lotIdParamSchema }) { id }: LotIdParamDto,
+    @CurrentUser() user: PublicUser,
   ): Promise<LotDetailsRow> {
-    return await this.lotsService.unblockLot(id);
+    return await this.lotsService.unblockLot(id, user);
   }
 
   @Post(':id/bids')
