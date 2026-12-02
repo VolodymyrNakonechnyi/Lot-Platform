@@ -1,0 +1,749 @@
+{
+  "base": "d0ecd235fd85996790b5d8ce6069961a7a3589ac",
+  "mergeBase": "d0ecd235fd85996790b5d8ce6069961a7a3589ac",
+  "files": [
+    "apps/admin/src/AdminApp.tsx",
+    "apps/api/src/common/guards/moderator.guard.spec.ts",
+    "apps/api/src/common/guards/moderator.guard.ts",
+    "apps/api/src/lots/lots.controller.guards.spec.ts",
+    "apps/api/src/lots/lots.controller.spec.ts",
+    "apps/api/src/lots/lots.controller.ts",
+    "apps/api/src/lots/lots.service.spec.ts",
+    "apps/api/src/lots/lots.service.ts",
+    "packages/shared/src/enums.ts"
+  ],
+  "newFindings": [
+    {
+      "rule": "complexity/function",
+      "severity": "low",
+      "file": "apps/admin/src/AdminApp.tsx",
+      "line": 34,
+      "scope": "AdminApp",
+      "message": "AdminApp: 65 lines > 60",
+      "fix": "split the function: extract the branches into named helpers or a lookup table",
+      "snippet": "export default function AdminApp() {"
+    }
+  ],
+  "fixedFindings": [
+    {
+      "rule": "test/placeholder-spec",
+      "severity": "low",
+      "file": "apps/api/src/lots/lots.controller.spec.ts",
+      "line": 15,
+      "scope": "<describe 'LotsController' callback>",
+      "message": "'should be defined' asserts nothing about behaviour",
+      "fix": "replace with tests whose names quote the spec scenarios and assert outcomes",
+      "snippet": "it('should be defined', () => {"
+    },
+    {
+      "rule": "api/actor-not-forwarded",
+      "severity": "medium",
+      "cwe": "CWE-284",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 126,
+      "scope": "LotsController.approveLot",
+      "message": "POST /lots/:id/approve → lotsService.approveLot without the acting user",
+      "fix": "inject @CurrentUser() and pass it to the service so it can check ownership and record the actor",
+      "snippet": "@Post(':id/approve')"
+    },
+    {
+      "rule": "api/actor-not-forwarded",
+      "severity": "medium",
+      "cwe": "CWE-284",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 137,
+      "scope": "LotsController.rejectLot",
+      "message": "POST /lots/:id/reject → lotsService.rejectLot without the acting user",
+      "fix": "inject @CurrentUser() and pass it to the service so it can check ownership and record the actor",
+      "snippet": "@Post(':id/reject')"
+    },
+    {
+      "rule": "api/actor-not-forwarded",
+      "severity": "medium",
+      "cwe": "CWE-284",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 148,
+      "scope": "LotsController.blockLot",
+      "message": "POST /lots/:id/block → lotsService.blockLot without the acting user",
+      "fix": "inject @CurrentUser() and pass it to the service so it can check ownership and record the actor",
+      "snippet": "@Post(':id/block')"
+    },
+    {
+      "rule": "api/actor-not-forwarded",
+      "severity": "medium",
+      "cwe": "CWE-284",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 159,
+      "scope": "LotsController.unblockLot",
+      "message": "POST /lots/:id/unblock → lotsService.unblockLot without the acting user",
+      "fix": "inject @CurrentUser() and pass it to the service so it can check ownership and record the actor",
+      "snippet": "@Post(':id/unblock')"
+    },
+    {
+      "rule": "test/placeholder-spec",
+      "severity": "low",
+      "file": "apps/api/src/lots/lots.service.spec.ts",
+      "line": 15,
+      "scope": "<describe 'LotsService' callback>",
+      "message": "'should be defined' asserts nothing about behaviour",
+      "fix": "replace with tests whose names quote the spec scenarios and assert outcomes",
+      "snippet": "it('should be defined', () => {"
+    },
+    {
+      "rule": "domain/moderation-without-actor",
+      "severity": "medium",
+      "cwe": "CWE-284",
+      "file": "apps/api/src/lots/lots.service.ts",
+      "line": 219,
+      "scope": "LotsService",
+      "message": "approveLot(id: string) has no actor",
+      "fix": "pass the current user from the controller and reject when the actor is the seller",
+      "snippet": "async approveLot(id: string): Promise<LotDetailsRow> {"
+    },
+    {
+      "rule": "domain/moderation-without-actor",
+      "severity": "medium",
+      "cwe": "CWE-284",
+      "file": "apps/api/src/lots/lots.service.ts",
+      "line": 226,
+      "scope": "LotsService",
+      "message": "rejectLot(id: string) has no actor",
+      "fix": "pass the current user from the controller and reject when the actor is the seller",
+      "snippet": "async rejectLot(id: string): Promise<LotDetailsRow> {"
+    },
+    {
+      "rule": "domain/moderation-without-actor",
+      "severity": "medium",
+      "cwe": "CWE-284",
+      "file": "apps/api/src/lots/lots.service.ts",
+      "line": 233,
+      "scope": "LotsService",
+      "message": "blockLot(id: string) has no actor",
+      "fix": "pass the current user from the controller and reject when the actor is the seller",
+      "snippet": "async blockLot(id: string): Promise<LotDetailsRow> {"
+    },
+    {
+      "rule": "domain/moderation-without-actor",
+      "severity": "medium",
+      "cwe": "CWE-284",
+      "file": "apps/api/src/lots/lots.service.ts",
+      "line": 240,
+      "scope": "LotsService",
+      "message": "unblockLot(id: string) has no actor",
+      "fix": "pass the current user from the controller and reject when the actor is the seller",
+      "snippet": "async unblockLot(id: string): Promise<LotDetailsRow> {"
+    }
+  ],
+  "functions": [
+    {
+      "file": "apps/admin/src/AdminApp.tsx",
+      "name": "AdminApp",
+      "change": "changed",
+      "before": {
+        "cyclomatic": 8,
+        "cognitive": 10,
+        "lines": 55
+      },
+      "after": {
+        "cyclomatic": 9,
+        "cognitive": 12,
+        "lines": 65
+      }
+    },
+    {
+      "file": "apps/admin/src/AdminApp.tsx",
+      "name": "<filter callback>",
+      "change": "added",
+      "after": {
+        "cyclomatic": 2,
+        "cognitive": 1,
+        "lines": 1
+      }
+    },
+    {
+      "file": "apps/api/src/common/guards/moderator.guard.ts",
+      "name": "ModeratorGuard.canActivate",
+      "change": "added",
+      "after": {
+        "cyclomatic": 3,
+        "cognitive": 2,
+        "lines": 14
+      }
+    },
+    {
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "name": "LotsController.approveLot",
+      "change": "changed",
+      "before": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 5
+      },
+      "after": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 6
+      }
+    },
+    {
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "name": "LotsController.rejectLot",
+      "change": "changed",
+      "before": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 5
+      },
+      "after": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 6
+      }
+    },
+    {
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "name": "LotsController.blockLot",
+      "change": "changed",
+      "before": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 5
+      },
+      "after": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 6
+      }
+    },
+    {
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "name": "LotsController.unblockLot",
+      "change": "changed",
+      "before": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 5
+      },
+      "after": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 6
+      }
+    },
+    {
+      "file": "apps/api/src/lots/lots.service.ts",
+      "name": "LotsService.approveLot",
+      "change": "changed",
+      "before": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 6
+      },
+      "after": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 3
+      }
+    },
+    {
+      "file": "apps/api/src/lots/lots.service.ts",
+      "name": "LotsService.rejectLot",
+      "change": "changed",
+      "before": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 6
+      },
+      "after": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 3
+      }
+    },
+    {
+      "file": "apps/api/src/lots/lots.service.ts",
+      "name": "LotsService.blockLot",
+      "change": "changed",
+      "before": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 6
+      },
+      "after": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 3
+      }
+    },
+    {
+      "file": "apps/api/src/lots/lots.service.ts",
+      "name": "LotsService.unblockLot",
+      "change": "changed",
+      "before": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 6
+      },
+      "after": {
+        "cyclomatic": 1,
+        "cognitive": 0,
+        "lines": 3
+      }
+    },
+    {
+      "file": "apps/api/src/lots/lots.service.ts",
+      "name": "LotsService.sellerOf",
+      "change": "added",
+      "after": {
+        "cyclomatic": 2,
+        "cognitive": 1,
+        "lines": 12
+      }
+    },
+    {
+      "file": "apps/api/src/lots/lots.service.ts",
+      "name": "LotsService.moderate",
+      "change": "added",
+      "after": {
+        "cyclomatic": 2,
+        "cognitive": 1,
+        "lines": 14
+      }
+    },
+    {
+      "file": "packages/shared/src/enums.ts",
+      "name": "canModerate",
+      "change": "added",
+      "after": {
+        "cyclomatic": 2,
+        "cognitive": 1,
+        "lines": 3
+      }
+    }
+  ],
+  "routes": [
+    {
+      "key": "GET /lots/moderation",
+      "change": "changed",
+      "fields": ["guards [AdminGuard] → [ModeratorGuard]"],
+      "before": {
+        "file": "apps/api/src/lots/lots.controller.ts",
+        "line": 52,
+        "controller": "LotsController",
+        "handler": "listLots",
+        "method": "GET",
+        "path": "/lots/moderation",
+        "auth": "authenticated",
+        "guards": ["AdminGuard"],
+        "throttle": "skipped",
+        "currentUser": [],
+        "calls": [
+          {
+            "target": "lotsService",
+            "method": "listLots",
+            "args": ["query"],
+            "line": 59
+          }
+        ]
+      },
+      "after": {
+        "file": "apps/api/src/lots/lots.controller.ts",
+        "line": 52,
+        "controller": "LotsController",
+        "handler": "listLots",
+        "method": "GET",
+        "path": "/lots/moderation",
+        "auth": "authenticated",
+        "guards": ["ModeratorGuard"],
+        "throttle": "skipped",
+        "currentUser": [],
+        "calls": [
+          {
+            "target": "lotsService",
+            "method": "listLots",
+            "args": ["query"],
+            "line": 59
+          }
+        ]
+      }
+    },
+    {
+      "key": "POST /lots/:id/approve",
+      "change": "changed",
+      "fields": [
+        "guards [AdminGuard] → [ModeratorGuard]",
+        "current user [] → [user]",
+        "calls lotsService.approveLot(id) → lotsService.approveLot(id, user)"
+      ],
+      "before": {
+        "file": "apps/api/src/lots/lots.controller.ts",
+        "line": 126,
+        "controller": "LotsController",
+        "handler": "approveLot",
+        "method": "POST",
+        "path": "/lots/:id/approve",
+        "auth": "authenticated",
+        "guards": ["AdminGuard"],
+        "throttle": "skipped",
+        "currentUser": [],
+        "calls": [
+          {
+            "target": "lotsService",
+            "method": "approveLot",
+            "args": ["id"],
+            "line": 134
+          }
+        ]
+      },
+      "after": {
+        "file": "apps/api/src/lots/lots.controller.ts",
+        "line": 126,
+        "controller": "LotsController",
+        "handler": "approveLot",
+        "method": "POST",
+        "path": "/lots/:id/approve",
+        "auth": "authenticated",
+        "guards": ["ModeratorGuard"],
+        "throttle": "skipped",
+        "currentUser": ["user"],
+        "calls": [
+          {
+            "target": "lotsService",
+            "method": "approveLot",
+            "args": ["id", "user"],
+            "line": 135
+          }
+        ]
+      }
+    },
+    {
+      "key": "POST /lots/:id/reject",
+      "change": "changed",
+      "fields": [
+        "guards [AdminGuard] → [ModeratorGuard]",
+        "current user [] → [user]",
+        "calls lotsService.rejectLot(id) → lotsService.rejectLot(id, user)"
+      ],
+      "before": {
+        "file": "apps/api/src/lots/lots.controller.ts",
+        "line": 137,
+        "controller": "LotsController",
+        "handler": "rejectLot",
+        "method": "POST",
+        "path": "/lots/:id/reject",
+        "auth": "authenticated",
+        "guards": ["AdminGuard"],
+        "throttle": "skipped",
+        "currentUser": [],
+        "calls": [
+          {
+            "target": "lotsService",
+            "method": "rejectLot",
+            "args": ["id"],
+            "line": 145
+          }
+        ]
+      },
+      "after": {
+        "file": "apps/api/src/lots/lots.controller.ts",
+        "line": 138,
+        "controller": "LotsController",
+        "handler": "rejectLot",
+        "method": "POST",
+        "path": "/lots/:id/reject",
+        "auth": "authenticated",
+        "guards": ["ModeratorGuard"],
+        "throttle": "skipped",
+        "currentUser": ["user"],
+        "calls": [
+          {
+            "target": "lotsService",
+            "method": "rejectLot",
+            "args": ["id", "user"],
+            "line": 147
+          }
+        ]
+      }
+    },
+    {
+      "key": "POST /lots/:id/block",
+      "change": "changed",
+      "fields": [
+        "guards [AdminGuard] → [ModeratorGuard]",
+        "current user [] → [user]",
+        "calls lotsService.blockLot(id) → lotsService.blockLot(id, user)"
+      ],
+      "before": {
+        "file": "apps/api/src/lots/lots.controller.ts",
+        "line": 148,
+        "controller": "LotsController",
+        "handler": "blockLot",
+        "method": "POST",
+        "path": "/lots/:id/block",
+        "auth": "authenticated",
+        "guards": ["AdminGuard"],
+        "throttle": "skipped",
+        "currentUser": [],
+        "calls": [
+          {
+            "target": "lotsService",
+            "method": "blockLot",
+            "args": ["id"],
+            "line": 156
+          }
+        ]
+      },
+      "after": {
+        "file": "apps/api/src/lots/lots.controller.ts",
+        "line": 150,
+        "controller": "LotsController",
+        "handler": "blockLot",
+        "method": "POST",
+        "path": "/lots/:id/block",
+        "auth": "authenticated",
+        "guards": ["ModeratorGuard"],
+        "throttle": "skipped",
+        "currentUser": ["user"],
+        "calls": [
+          {
+            "target": "lotsService",
+            "method": "blockLot",
+            "args": ["id", "user"],
+            "line": 159
+          }
+        ]
+      }
+    },
+    {
+      "key": "POST /lots/:id/unblock",
+      "change": "changed",
+      "fields": [
+        "guards [AdminGuard] → [ModeratorGuard]",
+        "current user [] → [user]",
+        "calls lotsService.unblockLot(id) → lotsService.unblockLot(id, user)"
+      ],
+      "before": {
+        "file": "apps/api/src/lots/lots.controller.ts",
+        "line": 159,
+        "controller": "LotsController",
+        "handler": "unblockLot",
+        "method": "POST",
+        "path": "/lots/:id/unblock",
+        "auth": "authenticated",
+        "guards": ["AdminGuard"],
+        "throttle": "skipped",
+        "currentUser": [],
+        "calls": [
+          {
+            "target": "lotsService",
+            "method": "unblockLot",
+            "args": ["id"],
+            "line": 167
+          }
+        ]
+      },
+      "after": {
+        "file": "apps/api/src/lots/lots.controller.ts",
+        "line": 162,
+        "controller": "LotsController",
+        "handler": "unblockLot",
+        "method": "POST",
+        "path": "/lots/:id/unblock",
+        "auth": "authenticated",
+        "guards": ["ModeratorGuard"],
+        "throttle": "skipped",
+        "currentUser": ["user"],
+        "calls": [
+          {
+            "target": "lotsService",
+            "method": "unblockLot",
+            "args": ["id", "user"],
+            "line": 171
+          }
+        ]
+      }
+    }
+  ],
+  "carried": [
+    {
+      "rule": "api/mutation-skips-throttle",
+      "severity": "medium",
+      "cwe": "CWE-770",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 71,
+      "scope": "LotsController.createLot",
+      "message": "POST /lots (LotsController.createLot) is not rate limited",
+      "fix": "remove @SkipThrottle() or set an explicit @Throttle({ default: { limit, ttl } })",
+      "snippet": "@Post()"
+    },
+    {
+      "rule": "api/mutation-skips-throttle",
+      "severity": "medium",
+      "cwe": "CWE-770",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 82,
+      "scope": "LotsController.updateLot",
+      "message": "PUT /lots/:id (LotsController.updateLot) is not rate limited",
+      "fix": "remove @SkipThrottle() or set an explicit @Throttle({ default: { limit, ttl } })",
+      "snippet": "@Put(':id')"
+    },
+    {
+      "rule": "api/mutation-skips-throttle",
+      "severity": "medium",
+      "cwe": "CWE-770",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 94,
+      "scope": "LotsController.deleteLot",
+      "message": "DELETE /lots/:id (LotsController.deleteLot) is not rate limited",
+      "fix": "remove @SkipThrottle() or set an explicit @Throttle({ default: { limit, ttl } })",
+      "snippet": "@Delete(':id')"
+    },
+    {
+      "rule": "api/mutation-skips-throttle",
+      "severity": "medium",
+      "cwe": "CWE-770",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 104,
+      "scope": "LotsController.submitLot",
+      "message": "POST /lots/:id/submit (LotsController.submitLot) is not rate limited",
+      "fix": "remove @SkipThrottle() or set an explicit @Throttle({ default: { limit, ttl } })",
+      "snippet": "@Post(':id/submit')"
+    },
+    {
+      "rule": "api/mutation-skips-throttle",
+      "severity": "medium",
+      "cwe": "CWE-770",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 115,
+      "scope": "LotsController.cancelLot",
+      "message": "POST /lots/:id/cancel (LotsController.cancelLot) is not rate limited",
+      "fix": "remove @SkipThrottle() or set an explicit @Throttle({ default: { limit, ttl } })",
+      "snippet": "@Post(':id/cancel')"
+    },
+    {
+      "rule": "api/mutation-skips-throttle",
+      "severity": "medium",
+      "cwe": "CWE-770",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 126,
+      "scope": "LotsController.approveLot",
+      "message": "POST /lots/:id/approve (LotsController.approveLot) is not rate limited",
+      "fix": "remove @SkipThrottle() or set an explicit @Throttle({ default: { limit, ttl } })",
+      "snippet": "@Post(':id/approve')"
+    },
+    {
+      "rule": "api/mutation-skips-throttle",
+      "severity": "medium",
+      "cwe": "CWE-770",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 138,
+      "scope": "LotsController.rejectLot",
+      "message": "POST /lots/:id/reject (LotsController.rejectLot) is not rate limited",
+      "fix": "remove @SkipThrottle() or set an explicit @Throttle({ default: { limit, ttl } })",
+      "snippet": "@Post(':id/reject')"
+    },
+    {
+      "rule": "api/mutation-skips-throttle",
+      "severity": "medium",
+      "cwe": "CWE-770",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 150,
+      "scope": "LotsController.blockLot",
+      "message": "POST /lots/:id/block (LotsController.blockLot) is not rate limited",
+      "fix": "remove @SkipThrottle() or set an explicit @Throttle({ default: { limit, ttl } })",
+      "snippet": "@Post(':id/block')"
+    },
+    {
+      "rule": "api/mutation-skips-throttle",
+      "severity": "medium",
+      "cwe": "CWE-770",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 162,
+      "scope": "LotsController.unblockLot",
+      "message": "POST /lots/:id/unblock (LotsController.unblockLot) is not rate limited",
+      "fix": "remove @SkipThrottle() or set an explicit @Throttle({ default: { limit, ttl } })",
+      "snippet": "@Post(':id/unblock')"
+    },
+    {
+      "rule": "api/mutation-skips-throttle",
+      "severity": "medium",
+      "cwe": "CWE-770",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 174,
+      "scope": "LotsController.placeBid",
+      "message": "POST /lots/:id/bids (LotsController.placeBid) is not rate limited",
+      "fix": "remove @SkipThrottle() or set an explicit @Throttle({ default: { limit, ttl } })",
+      "snippet": "@Post(':id/bids')"
+    },
+    {
+      "rule": "domain/money-as-number",
+      "severity": "medium",
+      "cwe": "CWE-681",
+      "file": "apps/api/src/lots/lots.service.ts",
+      "line": 334,
+      "scope": "<transaction callback>",
+      "message": "Number(leader.amount) turns money into a float",
+      "fix": "compare in SQL or convert to integer cents (BigInt) first",
+      "snippet": "? Number(leader.amount) + Number(lot.minBidStep)"
+    },
+    {
+      "rule": "domain/money-as-number",
+      "severity": "medium",
+      "cwe": "CWE-681",
+      "file": "apps/api/src/lots/lots.service.ts",
+      "line": 334,
+      "scope": "<transaction callback>",
+      "message": "Number(lot.minBidStep) turns money into a float",
+      "fix": "compare in SQL or convert to integer cents (BigInt) first",
+      "snippet": "? Number(leader.amount) + Number(lot.minBidStep)"
+    },
+    {
+      "rule": "domain/money-as-number",
+      "severity": "medium",
+      "cwe": "CWE-681",
+      "file": "apps/api/src/lots/lots.service.ts",
+      "line": 335,
+      "scope": "<transaction callback>",
+      "message": "Number(lot.startPrice) turns money into a float",
+      "fix": "compare in SQL or convert to integer cents (BigInt) first",
+      "snippet": ": Number(lot.startPrice);"
+    },
+    {
+      "rule": "domain/money-as-number",
+      "severity": "medium",
+      "cwe": "CWE-681",
+      "file": "apps/api/src/lots/lots.service.ts",
+      "line": 337,
+      "scope": "<transaction callback>",
+      "message": "Number(amount) turns money into a float",
+      "fix": "compare in SQL or convert to integer cents (BigInt) first",
+      "snippet": "if (Number(amount) < minimum) {"
+    }
+  ],
+  "attention": [
+    {
+      "route": "POST /lots/:id/approve",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 126,
+      "message": "access changed (guards [AdminGuard] → [ModeratorGuard]) on a route that still has api/mutation-skips-throttle: POST /lots/:id/approve (LotsController.approveLot) is not rate limited"
+    },
+    {
+      "route": "POST /lots/:id/reject",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 138,
+      "message": "access changed (guards [AdminGuard] → [ModeratorGuard]) on a route that still has api/mutation-skips-throttle: POST /lots/:id/reject (LotsController.rejectLot) is not rate limited"
+    },
+    {
+      "route": "POST /lots/:id/block",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 150,
+      "message": "access changed (guards [AdminGuard] → [ModeratorGuard]) on a route that still has api/mutation-skips-throttle: POST /lots/:id/block (LotsController.blockLot) is not rate limited"
+    },
+    {
+      "route": "POST /lots/:id/unblock",
+      "file": "apps/api/src/lots/lots.controller.ts",
+      "line": 162,
+      "message": "access changed (guards [AdminGuard] → [ModeratorGuard]) on a route that still has api/mutation-skips-throttle: POST /lots/:id/unblock (LotsController.unblockLot) is not rate limited"
+    }
+  ]
+}

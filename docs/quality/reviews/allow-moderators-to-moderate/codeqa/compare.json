@@ -1,5 +1,5 @@
 {
-  "source": "/home/adminv/Desktop/5-й курс ЛНУ/Diploma/projects/Lot-Platform",
+  "source": "/tmp/claude-1000/-home-adminv-Desktop-5------------Diploma/32027f4a-a204-495e-95d8-6205413b969b/scratchpad/replay/Lot-Platform",
   "base": {
     "ref": "agents",
     "sha": "d0ecd235fd85996790b5d8ce6069961a7a3589ac",
@@ -7,7 +7,7 @@
     "quality_index": 63.265242037744315
   },
   "head": {
-    "sha": "8f7012fc874c504d65a355a2722ac55e4a960359",
+    "sha": "c95167c7554700a99cf8737ba44e71711301021f",
     "working_tree": true,
     "grade": "C",
     "quality_index": 63.42534749655909
@@ -71,16 +71,25 @@
     }
   },
   "changed": {
-    "total": 28,
+    "total": 58,
     "analysed": 4,
     "not_analysed": [
+      ".claude/agents/code-reviewer.md",
       ".claude/agents/quality-lead.md",
+      ".claude/agents/security-auditor.md",
+      ".claude/skills/ast-analysis",
+      ".github/workflows/ai-check.yml",
       ".gitignore",
+      ".omp/agents/code-reviewer.md",
       ".omp/agents/quality-lead.md",
+      ".omp/agents/security-auditor.md",
       ".omp/commands/quality-change.md",
       ".omp/skills/ai-toolchain/SKILL.md",
+      ".omp/skills/ast-analysis/SKILL.md",
       ".omp/skills/quality-gate/SKILL.md",
       ".omp/skills/spec-driven-flow/SKILL.md",
+      ".omp/tools/ast-analyze/index.ts",
+      ".omp/tools/ast-query/index.ts",
       ".omp/tools/quality-review/index.ts",
       "AGENTS.md",
       "CLAUDE.md",
@@ -95,9 +104,30 @@
       "docs/quality/reviews/allow-moderators-to-moderate/moderator-approved.png",
       "openspec/changes/allow-moderators-to-moderate/tasks.md",
       "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
       "scripts/ai/claude.mjs",
       "scripts/quality/compare.sh",
-      "scripts/review/review.mjs"
+      "scripts/review/review.mjs",
+      "tools/astqa/package.json",
+      "tools/astqa/scripts/validate-complexity.ts",
+      "tools/astqa/src/cli.ts",
+      "tools/astqa/src/diff.ts",
+      "tools/astqa/src/engine.ts",
+      "tools/astqa/src/esquery.d.ts",
+      "tools/astqa/src/graph.ts",
+      "tools/astqa/src/metrics.ts",
+      "tools/astqa/src/project.ts",
+      "tools/astqa/src/routes.ts",
+      "tools/astqa/src/rules/index.ts",
+      "tools/astqa/src/rules/types.ts",
+      "tools/astqa/src/tree.ts",
+      "tools/astqa/test/helpers.ts",
+      "tools/astqa/test/metrics.test.ts",
+      "tools/astqa/test/project.test.ts",
+      "tools/astqa/test/routes.test.ts",
+      "tools/astqa/test/rules.test.ts",
+      "tools/astqa/tsconfig.json"
     ]
   },
   "files": [
