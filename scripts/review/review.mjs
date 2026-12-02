@@ -265,6 +265,29 @@ if (!scan.error && scan.stdout.trim().startsWith('{')) {
   };
 }
 
+log('AST diff (astqa)');
+const astDir = join(OUT, 'ast');
+mkdirSync(astDir, { recursive: true });
+const astRun = run('node', [
+  'tools/astqa/src/cli.ts',
+  'diff',
+  '--base',
+  mergeBase,
+  '--out',
+  relative(ROOT, join(astDir, 'diff.json')),
+  '--json',
+]);
+const ast =
+  astRun.code === 0 && existsSync(join(astDir, 'diff.json'))
+    ? JSON.parse(readFileSync(join(astDir, 'diff.json'), 'utf8'))
+    : null;
+const astOwner = (rule) =>
+  rule.startsWith('security/') || rule.startsWith('api/')
+    ? 'security-auditor'
+    : rule.startsWith('test/')
+      ? 'test-engineer'
+      : 'code-reviewer';
+
 const blockers = [];
 const actions = [];
 if (typecheck.code !== 0) blockers.push('pnpm typecheck fails');
@@ -295,6 +318,30 @@ if (cmp) {
     owner: 'human',
     what: 'codeqa compare did not run – set CODEQA_HOME',
     evidence: tail(compareRun.out, 3),
+  });
+}
+if (ast) {
+  for (const f of ast.newFindings.filter((x) => x.severity === 'high'))
+    blockers.push(
+      `new high AST finding ${f.rule} at ${f.file}:${f.line} – ${f.message}`,
+    );
+  for (const a of ast.attention)
+    actions.push({
+      owner: 'security-auditor',
+      what: `${a.route}: ${a.message}`,
+      evidence: `astqa diff, ${a.file}:${a.line}`,
+    });
+  for (const f of ast.newFindings.filter((x) => x.severity !== 'high'))
+    actions.push({
+      owner: astOwner(f.rule),
+      what: `${f.file}:${f.line}: ${f.rule} – ${f.message}`,
+      evidence: 'new AST finding against the base',
+    });
+} else {
+  actions.push({
+    owner: 'human',
+    what: 'astqa diff did not run',
+    evidence: tail(astRun.out, 3),
   });
 }
 for (const s of scenarios.filter((x) => tests.ran && !x.tests.length)) {
@@ -372,6 +419,7 @@ const evidence = {
   checks: { typecheck: typecheck.code === 0, lint: lint.code === 0 },
   tests,
   codeqa: cmp,
+  ast,
   rules,
 };
 writeFileSync(
@@ -412,6 +460,7 @@ const md = [
   `| API tests | ${tests.ran ? `${tests.passed}/${tests.total} passed; regressions: ${touchedFailing.filter((s) => s.onBase !== 'failed').length}, pre-existing failures in touched suites: ${touchedFailing.filter((s) => s.onBase === 'failed').length}` : 'skipped'} |`,
   `| codeqa | ${cmp ? `${cmp.base.grade} ${cmp.base.quality_index.toFixed(1)} → ${cmp.head.grade} ${cmp.head.quality_index.toFixed(1)} (${cmp.quality_delta >= 0 ? '+' : ''}${cmp.quality_delta})` : 'not run'} |`,
   `| Stream rules on changed files | ${rules.ran ? `${rules.hits.length} hit(s)` : 'omp not available'} |`,
+  `| AST (astqa diff) | ${ast ? `${ast.routes.length} route change(s), ${ast.attention.length} attention, ${ast.newFindings.length} new / ${ast.fixedFindings.length} fixed finding(s)` : 'not run'} |`,
   '',
   '## Why this change',
   '',
@@ -445,6 +494,35 @@ const md = [
         `Not analysed by codeqa (docs, specs, config): ${cmp.changed.not_analysed.length} file(s). Full table: \`codeqa/compare.md\`.`,
       ]
     : ['codeqa compare did not run.']),
+  '',
+  '## API surface and AST findings (astqa)',
+  '',
+  ...(ast
+    ? [
+        ...(ast.routes.length
+          ? [
+              '| Route | Change |',
+              '| --- | --- |',
+              ...ast.routes.map(
+                (r) =>
+                  `| \`${r.key}\` | ${r.change}${r.fields.length ? ': ' + cell(r.fields.join('; ')) : ''} |`,
+              ),
+              '',
+            ]
+          : ['No route changed.', '']),
+        ...(ast.attention.length
+          ? [
+              'Attention – access changed on routes that keep an open finding:',
+              '',
+              ...ast.attention.map(
+                (a) => `- \`${a.file}:${a.line}\` ${cell(a.message)}`,
+              ),
+              '',
+            ]
+          : []),
+        `New findings: ${ast.newFindings.map((f) => `\`${f.rule}\` ${f.file}:${f.line}`).join(', ') || 'none'}. Fixed: ${ast.fixedFindings.length}. Full diff: \`ast/diff.json\`.`,
+      ]
+    : ['astqa diff did not run.']),
   '',
   '## Tests',
   '',

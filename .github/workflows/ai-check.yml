@@ -7,6 +7,7 @@ on:
       - 'openspec/**'
       - 'AGENTS.md'
       - 'scripts/ai/**'
+      - 'tools/**'
   push:
     branches: [main]
 
@@ -22,3 +23,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node scripts/ai/ai.mjs check --no-omp
+      - run: pnpm ast:test
+      - run: pnpm --filter ./tools/astqa typecheck
+      - run: pnpm ast analyze

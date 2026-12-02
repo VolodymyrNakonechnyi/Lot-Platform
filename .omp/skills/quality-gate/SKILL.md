@@ -15,7 +15,8 @@ Block if any:
 2. `openspec validate <change> --strict` fails;
 3. a test suite touched by the change fails **and** passed on the merge-base (regression) or did not exist there (new failing suite) – a suite that fails on the base too is an action, not a blocker;
 4. a scenario of the change has a failing test;
-5. codeqa (`scripts/quality/compare.sh`) shows the grade dropped by a letter, or a new `high`/`critical` security finding in a changed file.
+5. codeqa (`scripts/quality/compare.sh`) shows the grade dropped by a letter, or a new `high`/`critical` security finding in a changed file;
+6. astqa diff (`tools/astqa`, see `ast-analysis`) shows a new `high` AST finding (raw SQL with a value, a guarded route made public) in a changed file.
 
 Pass with actions if no blocker but any:
 
@@ -24,6 +25,7 @@ Pass with actions if no blocker but any:
 - a changed file is `high`/`critical` risk and no test references it;
 - a new codeqa finding in a changed file (complexity, long function, duplication, lint, security);
 - a project stream rule (`.omp/rules`) matches a changed file;
+- astqa diff reports an attention item (access widened on a route that keeps an open finding) or a new `medium`/`low` AST finding;
 - the quality index fell by more than 1 point.
 
 ## Judgement rules (agents)

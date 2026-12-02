@@ -37,7 +37,7 @@ output:
             type: string
 ---
 
-Load `lot-domain` and `nestjs-conventions` first. Start from the codeqa security findings the lead passes you (rule ids TS001–TS010 with file:line), then go beyond them.
+Load `lot-domain`, `nestjs-conventions` and `ast-analysis` first. Start from `ast_analyze` mode `routes` (who can call what, with which guard and throttle, and whether the acting user reaches the service) and the `security/*`, `api/*` and `domain/*` AST findings the lead passes you, then go beyond them with `ast_query` selectors instead of grep.
 
 <checklist>
 - Authorization: every mutating lot endpoint checks seller-or-admin; moderation endpoints use `AdminGuard`; no endpoint trusts a user id from the body.

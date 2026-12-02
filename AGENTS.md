@@ -25,6 +25,10 @@ pnpm lint
 pnpm test                   # jest (api)
 pnpm --filter ./apps/api test:e2e
 pnpm --filter ./apps/api db:generate   # after schema.ts changes
+pnpm ast analyze            # AST analysis (tools/astqa): metrics, rules, module graph
+pnpm ast routes             # NestJS route table: auth, guards, throttle, actor
+pnpm ast diff --base agents # structural diff of the branch
+pnpm ast:test
 ```
 
 Commits follow Conventional Commits (`commitlint`), `husky` runs `lint-staged` and `pnpm typecheck` on pre-commit. Never bypass hooks.
@@ -46,18 +50,20 @@ All AI configuration lives in `.omp/`: agents, skills, slash commands, stream ru
 omp "Run the quality-lead agent on the current branch"
 ```
 
-| Agent               | Role                                                                                                                                          |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `quality-lead`      | coordinator and decision agent: runs `codeqa_analyze`, assigns work, merges findings, applies `quality-gate`, writes `docs/quality/REPORT.md` |
-| `architect`         | module boundaries, state machine, queues; keeps `docs/design/architecture.pen` in sync                                                        |
-| `security-auditor`  | auth, guards, throttling, secrets, uploads, bidding races (read-only)                                                                         |
-| `test-engineer`     | writes and runs Jest specs for the riskiest modules without tests                                                                             |
-| `code-reviewer`     | reviews a diff against this guide and the `lot-domain` invariants (read-only)                                                                 |
-| `ui-designer`       | Pencil frames in `docs/design/{client,admin}.pen`, checks the apps against them                                                               |
-| `frontend-engineer` | implements and fixes `apps/client` and `apps/admin`, verifies in the browser                                                                  |
-| `spec-steward`      | turns findings into OpenSpec changes, checks scenarios are implemented and tested                                                             |
+| Agent               | Role                                                                                                                                                            |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `quality-lead`      | coordinator and decision agent: runs `codeqa_analyze` and `ast_analyze`, assigns work, merges findings, applies `quality-gate`, writes `docs/quality/REPORT.md` |
+| `architect`         | module boundaries, state machine, queues; keeps `docs/design/architecture.pen` in sync                                                                          |
+| `security-auditor`  | auth, guards, throttling, secrets, uploads, bidding races (read-only)                                                                                           |
+| `test-engineer`     | writes and runs Jest specs for the riskiest modules without tests                                                                                               |
+| `code-reviewer`     | reviews a diff against this guide and the `lot-domain` invariants (read-only)                                                                                   |
+| `ui-designer`       | Pencil frames in `docs/design/{client,admin}.pen`, checks the apps against them                                                                                 |
+| `frontend-engineer` | implements and fixes `apps/client` and `apps/admin`, verifies in the browser                                                                                    |
+| `spec-steward`      | turns findings into OpenSpec changes, checks scenarios are implemented and tested                                                                               |
 
-Skills (`.omp/skills`): `codeqa-analyze`, `quality-gate`, `lot-domain`, `nestjs-conventions`, `react-query-conventions`, `pencil-design`, `spec-driven-flow`, `ui-verification`, `ai-toolchain`, plus the OpenSpec skills (`openspec-*`). Custom tools: `project_status`, `codeqa_analyze`. Hooks block secrets, generated files, pushes to `main` and `--no-verify`, and format edited files.
+Skills (`.omp/skills`): `codeqa-analyze`, `ast-analysis`, `quality-gate`, `lot-domain`, `nestjs-conventions`, `react-query-conventions`, `pencil-design`, `spec-driven-flow`, `ui-verification`, `ai-toolchain`, plus the OpenSpec skills (`openspec-*`). Custom tools: `project_status`, `codeqa_analyze`, `ast_analyze`, `ast_query`, `quality_review`.
+
+`tools/astqa` is the AST analyzer behind `ast_analyze` and `ast_query`: it parses TypeScript with `@typescript-eslint/typescript-estree` (the ESLint parser), measures functions (cyclomatic as ESLint `complexity`, cognitive), builds the route table and module graph, runs ESLint-style selector rules with CWE, and diffs a branch structurally. See the `ast-analysis` skill. Hooks block secrets, generated files, pushes to `main` and `--no-verify`, and format edited files.
 
 Agents propose; a human merges. No agent pushes to `main`.
 
@@ -70,7 +76,7 @@ Behaviour is specified in `openspec/specs/<capability>/spec.md`; changes go thro
 Every OpenSpec change ends with a quality review that ties everything together:
 
 ```bash
-pnpm review <change> --base <branch>   # evidence: scenarios ↔ tests, tasks, typecheck, lint, tests vs base, codeqa delta, rule hits
+pnpm review <change> --base <branch>   # evidence: scenarios ↔ tests, tasks, typecheck, lint, tests vs base, codeqa delta, astqa diff, rule hits
 ```
 
 then `/quality-change <change> <branch>` – `quality-lead` adds `code-reviewer`, `security-auditor` and `spec-steward` findings and the final verdict to `docs/quality/reviews/<change>/REVIEW.md`. Rules: the `quality-gate` skill. Test names quote scenario titles so coverage is checked automatically.
